@@ -1,6 +1,6 @@
 // Visionneuse terrain Issuru — lot 1 « voir ».
 // Repère : mètres locaux, X est, Y nord, Z haut. Contrat des données : voir donnees/ (manifeste.json, couches, avancement.json, images.json).
-import * as THREE from '/simulateur/lib/three.module.js';
+import * as THREE from '../simulateur/lib/three.module.js';
 
 // ---------- constantes ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -1179,16 +1179,22 @@ function effacerCible() {
 }
 
 // ---------- démarrage ----------
-async function demarrer() {
+async function demarrer(fichierForce) {
   const RAC = new URLSearchParams(location.search);
-  const fichierSites = RAC.get('sites') || 'donnees/sites.json';
+  const fichierSites = fichierForce || RAC.get('sites') || 'donnees/sites.json';
   const liste = await jsonUrl(new URL(fichierSites, location.href).href);
   const sites = Array.isArray(liste) ? liste : liste.sites;
   if (!sites || !sites.length) throw new Error('aucun site dans ' + fichierSites);
   S.site = sites.find((x) => x.id === RAC.get('site')) || sites[0];
   const dossier = S.site.dossier || `${S.site.id}/`;
   S.base = new URL(dossier, new URL(fichierSites, location.href)).href;
-  S.man = await jsonUrl(S.base + 'manifeste.json');
+  try {
+    S.man = await jsonUrl(S.base + 'manifeste.json');
+  } catch (err) {
+    // en ligne (GitHub Pages) les données réelles ne sont pas publiées : on bascule sur le site d'essai
+    if (!fichierForce && !RAC.get('sites')) { S.essai = true; return demarrer('donnees/sites-essai.json'); }
+    throw err;
+  }
   S.photos = S.man.photos || ((S.man.couches || []).find(c => c.type === 'poses') || {}).photos || PHOTOS_DEFAUT;  // relatif au site, résolu par urlPhoto()
   document.title = `${S.man.titre || S.site.titre} · Visionneuse terrain`;
   $('#titre-site').textContent = S.man.titre || S.site.titre || S.site.id;
@@ -1215,7 +1221,7 @@ async function demarrer() {
   setModeBouton('3d');
   // couches visibles par défaut : chargées une à une
   for (const c of S.couches) if (c.visible && c.type !== 'poses') activer(c, true);
-  dire('');
+  dire(S.essai ? 'Données réelles absentes ici : site d’essai affiché.' : '');
   demander();
 }
 

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "drones": [
+    {
+      "empreinte": "cf86162d",
+      "nom": "SIMU",
+      "dossier": "simu",
+      "carte": "SIMULATEUR",
+      "firmware": "BTFL 4.5.1",
+      "premiereVue": "2026-12-01T12:27:25.810Z",
+      "derniereVue": "2026-12-01T12:35:07.177Z",
+      "dernierVerdict": "probleme",
+      "dernierBilan": "bilans/simu/2026-12-01_19-35.json"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+ "etats": [
+  "fait",
+  "en_cours",
+  "rate",
+  "a_faire",
+  "generique"
+ ],
+ "batiments": [
+  {
+   "id": "b1",
+   "nom": "Bâtiment 1",
+   "zone": "ilot-nord",
+   "etat": "en_cours",
+   "note": "essai",
+   "centre": [
+    27,
+    68
+   ],
+   "contour": [
+    [
+     19,
+     63
+    ],
+    [
+     35,
+     63
+    ],
+    [
+     35,
+     73
+    ],
+    [
+     19,
+     73
+    ]
+   ]
+  },
+  {
+   "id": "b2",
+   "nom": "Bâtiment 2",
+   "zone": "ilot-nord",
+   "etat": "a_faire",
+   "note": "",
+   "centre": [
+    -40,
+    20
+   ]
+  },
+  {
+   "id": "b3",
+   "nom": "Bâtiment 3",
+   "zone": "hors",
+   "etat": "fait",
+   "note": "",
+   "centre": [
+    60,
+    -30
+   ]
+  },
+  {
+   "id": "b4",
+   "nom": "Hangar sans volume",
+   "zone": "hors",
+   "etat": "rate",
+   "note": "pas de volume",
+   "centre": [
+    -80,
+    -90
+   ],
+   "contour": [
+    [
+     -85,
+     -95
+    ],
+    [
+     -75,
+     -95
+    ],
+    [
+     -75,
+     -85
+    ],
+    [
+     -85,
+     -85
+    ]
+   ]
+  }
+ ]
+}

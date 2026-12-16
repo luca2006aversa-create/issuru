@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carte en direct · Station Issuru</title>
+  <link rel="stylesheet" href="../vendor/charte/charte.css">
+  <link rel="stylesheet" href="direct.css">
+</head>
+<body class="a-page">
+  <header class="tete">
+    <a class="marque" href="../"><i data-i="drone"></i><span>Station Issuru</span></a>
+    <h1><i data-i="carte"></i> Carte en direct</h1>
+    <span class="a-pastille orange">prototype</span>
+    <div class="a-bascule" id="source" title="D'où vient la télémétrie">
+      <button data-source="sim" class="on"><i data-i="manette"></i> Simulateur</button>
+      <button data-source="radio" title="Manette EdgeTX branchée en USB, port USB-VCP en « Télémétrie miroir ». Lecture seule."><i data-i="onde"></i> Radio ELRS</button>
+    </div>
+  </header>
+
+  <main class="direct-grille">
+    <section class="a-carte vol">
+      <iframe id="sim" src="/simulateur/" title="Simulateur FPV" allow="gamepad; autoplay"></iframe>
+      <p class="a-discret aide" id="m-source">Source : simulateur (GPS inventé en pleine mer, converti en mètres).</p>
+      <p class="a-discret aide">Clique dans le simulateur pour piloter (clavier ou manette). La carte lit le drone toutes les 100 ms, en passant par de vraies trames CRSF.</p>
+    </section>
+
+    <section class="a-carte carte">
+      <div class="outils">
+        <button class="a-bouton fantome" id="b-voix"><i data-i="silence"></i> Annonces : non</button>
+        <button class="a-bouton fantome" id="b-trace"><i data-i="fermer"></i> Effacer la trace</button>
+        <button class="a-bouton fantome" id="b-mission"><i data-i="equerre"></i> Recharger la mission</button>
+        <a class="a-bouton fantome" href="../missions/"><i data-i="lien"></i> Missions</a>
+      </div>
+      <canvas id="toile" aria-label="Carte en mètres autour du départ"></canvas>
+      <p class="a-discret aide" id="m-mission">–</p>
+    </section>
+
+    <section class="a-carte chiffres">
+      <div><div class="a-etiquette"><i data-i="agrandir"></i> Hauteur</div><b class="a-chiffre" id="c-haut">–</b><span class="a-discret" id="c-haut-cible"></span></div>
+      <div><div class="a-etiquette"><i data-i="lancer"></i> Vitesse</div><b class="a-chiffre" id="c-vit">–</b></div>
+      <div><div class="a-etiquette"><i data-i="maison"></i> Distance du départ</div><b class="a-chiffre" id="c-dist">–</b></div>
+      <div><div class="a-etiquette"><i data-i="globe"></i> Satellites</div><b class="a-chiffre" id="c-sat">–</b></div>
+      <div class="large"><div class="a-etiquette"><i data-i="jetons"></i> Batterie (simulée)</div>
+        <div class="a-rangee"><div class="a-jauge epaisse" id="j-bat" style="--v:0;flex:1"><i></i></div><b id="c-bat">–</b></div></div>
+      <div class="large"><div class="a-etiquette"><i data-i="equerre"></i> Mission</div>
+        <div class="a-rangee"><div class="a-jauge epaisse" id="j-mis" style="--v:0;flex:1"><i></i></div><b id="c-mis">–</b></div>
+        <span class="a-discret" id="c-ecart"></span></div>
+      <div class="large"><div class="a-etiquette"><i data-i="onde"></i> Trames CRSF</div><span class="a-discret" id="c-crsf">–</span></div>
+    </section>
+  </main>
+
+  <footer class="pied a-discret">Repère local en mètres autour du départ · aucune latitude/longitude affichée ni gardée · rien n'est envoyé au drone</footer>
+  <script src="../vendor/charte/icones.js"></script>
+  <script type="module" src="direct.js"></script>
+</body>
+</html>

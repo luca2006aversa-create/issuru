@@ -1,0 +1,4 @@
+*.npz
+*.ply
+*.local.txt
+origine-*

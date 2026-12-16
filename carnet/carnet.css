@@ -1,0 +1,65 @@
+/* Carnet de vols — s'appuie sur la charte Ašru (fond noir, blanc, une seule couleur : orange) */
+.carnet { padding: 0 20px 24px; max-width: 1500px; margin: 0 auto; }
+.carnet .haut { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--ligne); }
+.carnet .marque { display: flex; align-items: center; gap: 10px; font-size: var(--t-titre); font-weight: 700; }
+.carnet .marque svg { color: var(--orange); }
+.carnet .liens { margin-left: auto; display: flex; gap: 4px; }
+.carnet .liens a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+
+/* gros chiffres */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
+.chiffre { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.chiffre .a-etiquette { display: flex; align-items: center; gap: 6px; }
+
+.carte-bloc { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r); padding: 14px 16px; margin-bottom: 18px; }
+#jours svg { width: 100%; height: auto; max-height: 170px; display: block; margin-top: 8px; }
+
+/* liste + détail */
+.corps { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .corps { grid-template-columns: 1fr; } }
+.liste { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 120px); overflow: auto; position: sticky; top: 12px; padding-right: 4px; }
+.vol { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r-petit); padding: 10px; cursor: pointer; color: var(--blanc); }
+.vol:hover { border-color: var(--blanc); }
+.vol.on { border-color: var(--orange); background: var(--orange-doux); }
+.vol svg.mini { width: 56px; height: 56px; }
+.vol b { display: block; font-size: 15px; }
+.vol span { color: var(--gris); font-size: var(--t-petit); }
+.vol .sans { color: var(--gris); font-size: 11px; display: grid; place-items: center; width: 56px; height: 56px; border: 1px dashed var(--ligne); border-radius: 6px; }
+.jour-titre { margin: 10px 0 2px; }
+
+.detail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.detail video { width: 100%; max-height: 52vh; background: #000; border-radius: var(--r); border: 1px solid var(--ligne); }
+.panneaux { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1.3fr); gap: 14px; }
+@media (max-width: 1100px) { .panneaux { grid-template-columns: 1fr; } }
+.panneau { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
+.panneau svg { width: 100%; display: block; }
+.mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.mesure { display: flex; flex-direction: column; gap: 6px; }
+.mesure .a-chiffre { font-size: 30px; }
+.pied { margin-top: 20px; display: flex; gap: 8px; align-items: center; font-size: var(--t-petit); }
+.vide { padding: 40px; text-align: center; color: var(--gris); border: 1px dashed var(--ligne); border-radius: var(--r); }
+.note { color: var(--gris); font-size: var(--t-petit); display: flex; gap: 6px; align-items: center; }
+
+/* globe 3D (vraies positions, hors ligne) */
+.globe-bloc { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r); padding: 14px 16px; margin-bottom: 18px; }
+.globe-haut { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.globe-haut .a-etiquette { display: flex; align-items: center; gap: 6px; margin-right: auto; }
+.globe { position: relative; height: min(62vh, 560px); margin-top: 10px; border-radius: var(--r-petit); overflow: hidden; border: 1px solid var(--ligne); background: #000; }
+.globe canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.globe canvas:active { cursor: grabbing; }
+.globe-info { position: absolute; left: 12px; top: 12px; max-width: 340px; background: rgba(0,0,0,.72); border: 1px solid var(--ligne); border-radius: var(--r-petit); padding: 10px 12px; font-size: var(--t-petit); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.globe-info:empty { display: none; }
+.globe-info b { font-size: 15px; }
+.globe-info .coord { font-variant-numeric: tabular-nums; color: var(--blanc); }
+.globe-info span { color: var(--gris); }
+.position { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: var(--t-petit); color: var(--gris); }
+.position .coord { color: var(--blanc); font-variant-numeric: tabular-nums; }
+
+/* vol en 3D sur le relief (local) */
+.vol3d-bloc { margin-top: 14px; }
+.vol3d-haut { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vol3d-haut .a-etiquette { display: flex; align-items: center; gap: 6px; margin-right: auto; }
+.vol3d { position: relative; height: min(60vh, 520px); margin-top: 10px; border-radius: var(--r-petit); overflow: hidden; border: 1px solid var(--ligne); background: #000; }
+.vol3d canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.vol3d-info { position: absolute; left: 12px; top: 12px; max-width: 300px; background: rgba(0,0,0,.72); border: 1px solid var(--ligne); border-radius: var(--r-petit); padding: 10px 12px; font-size: var(--t-petit); display: flex; flex-direction: column; gap: 4px; pointer-events: none; color: var(--gris); z-index: 1; }
+.vol3d-info b { font-size: 18px; color: var(--blanc); font-variant-numeric: tabular-nums; }

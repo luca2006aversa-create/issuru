@@ -1,0 +1,16 @@
+{
+  "titre": "Gorges du Verdon",
+  "n": 1024,
+  "tuiles": 8,
+  "ortho": 4096,
+  "largeur": 6429,
+  "profondeur": 5529,
+  "min": 577.1,
+  "max": 1405.8,
+  "source": "IGN Géoplateforme — ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES + HR.ORTHOIMAGERY.ORTHOPHOTOS (licence ouverte Etalab)",
+  "date": "2026-11-18",
+  "l93": [
+    971208.4,
+    6304786.4
+  ]
+}

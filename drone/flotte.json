@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "drones": [
+    {
+      "empreinte": "3ae9a33c",
+      "nom": "Drone 2",
+      "dossier": "drone-2",
+      "carte": "FLYWOOF722PROV2",
+      "firmware": "BTFL 4.5.3",
+      "premiereVue": "2026-12-01T12:20:16.692Z",
+      "derniereVue": "2026-12-05T05:51:56.819Z",
+      "dernierVerdict": "attention",
+      "dernierBilan": "bilans/drone-2/2026-12-05_12-52.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "sites": [
+  {
+   "id": "essai",
+   "titre": "Site d essai (factice)",
+   "dossier": "essai/"
+  }
+ ]
+}

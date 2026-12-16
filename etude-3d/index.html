@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Étude 3D</title>
+<link rel="stylesheet" href="vendor/charte/charte.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { margin: 0 0 6px; } .but { opacity: .75; margin: 0 0 22px; }
+  .frise { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 26px; }
+  .frise a { flex: 1 1 90px; text-decoration: none; color: inherit; border-top: 3px solid #444; padding-top: 6px; font-size: 12px; opacity: .8; }
+  .frise a.retenu { border-color: var(--orange, #ff6e00); } .frise a.piste { border-color: #f2f2f2; } .frise a.abandonné { border-color: #444; opacity: .5; }
+  .etape { margin-bottom: 34px; scroll-margin-top: 16px; }
+  .tete { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .num { font-size: 28px; font-weight: 700; color: var(--orange, #ff6e00); width: 40px; }
+  .tete h2 { margin: 0; font-size: 20px; flex: 1; }
+  .statut { font-size: 12px; padding: 2px 8px; border: 1px solid #555; border-radius: 99px; }
+  .statut.retenu { border-color: var(--orange, #ff6e00); color: var(--orange, #ff6e00); }
+  .statut.abandonné { text-decoration: line-through; opacity: .6; }
+  .outil { font-size: 12px; opacity: .6; margin: 2px 0 8px 50px; }
+  .texte { margin: 0 0 10px 50px; line-height: 1.5; max-width: 70ch; }
+  .mesure { margin: 0 0 12px 50px; max-width: 420px; font-size: 13px; }
+  .barre { position: relative; height: 10px; background: #222; border-radius: 5px; margin-top: 4px; }
+  .barre i { position: absolute; inset: 0 auto 0 0; background: var(--orange, #ff6e00); border-radius: 5px; }
+  .barre b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #f2f2f2; }
+  .imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-left: 50px; }
+  .imgs img { width: 100%; border-radius: 6px; cursor: zoom-in; display: block; background: #111; }
+  #grand { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 9; cursor: zoom-out; }
+  #grand img { max-width: 98vw; max-height: 96vh; }
+  @media (max-width: 600px) { .texte, .outil, .mesure, .imgs { margin-left: 0; } }
+</style>
+</head>
+<body class="a-page">
+<main>
+  <h1 id="titre"></h1>
+  <p class="but" id="but"></p>
+  <nav class="frise" id="frise"></nav>
+  <div id="etapes"></div>
+</main>
+<div id="grand"><img alt=""></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function mesure(m) {
+  if (!m) return '';
+  if (m.min != null) return `<div class="mesure">${esc(m.nom)} : <b>${m.min}–${m.max} ${m.unite}</b><div class="barre"><i style="left:${m.min}%;width:${m.max - m.min}%"></i></div></div>`;
+  if (m.unite === '%') return `<div class="mesure">${esc(m.nom)} : <b>${m.valeur} %</b>${m.max_possible ? ` (maximum possible ${m.max_possible} %)` : ''}<div class="barre"><i style="width:${m.valeur}%"></i>${m.max_possible ? `<b style="left:${m.max_possible}%"></b>` : ''}</div></div>`;
+  return `<div class="mesure">${esc(m.nom)} : <b>${m.valeur} ${m.unite}</b></div>`;
+}
+fetch('etapes.json', { cache: 'no-store' }).then((r) => r.json()).then((E) => {
+  document.title = E.titre; $('#titre').textContent = E.titre; $('#but').textContent = E.but;
+  $('#frise').innerHTML = E.etapes.map((e, i) => `<a class="${e.statut}" href="#e${i + 1}">${i + 1}. ${esc(e.titre)}</a>`).join('');
+  $('#etapes').innerHTML = E.etapes.map((e, i) => `
+    <section class="etape" id="e${i + 1}">
+      <div class="tete"><span class="num">${i + 1}</span><h2>${esc(e.titre)}</h2><span class="statut ${e.statut}">${esc(e.statut)}</span></div>
+      <div class="outil">${esc(e.date)} · ${esc(e.outil)}</div>
+      <p class="texte">${esc(e.texte)}</p>
+      ${mesure(e.mesure)}
+      <div class="imgs">${e.images.map((n) => `<img loading="lazy" src="img/${n}.jpg" alt="${esc(n)}">`).join('')}</div>
+    </section>`).join('');
+});
+document.addEventListener('click', (ev) => {
+  if (ev.target.matches('.imgs img')) { $('#grand img').src = ev.target.src; $('#grand').style.display = 'flex'; }
+  else if (ev.target.closest('#grand')) $('#grand').style.display = 'none';
+});
+</script>
+</body>
+</html>

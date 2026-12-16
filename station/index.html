@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Station Issuru</title>
+  <link rel="stylesheet" href="vendor/charte/charte.css">
+  <link rel="stylesheet" href="station.css">
+</head>
+<body class="a-page station">
+  <!-- Mise en page inspirée de Betaflight Configurator : barre du haut, onglets à gauche, barre d'état en bas. -->
+  <header class="haut">
+    <a class="accueil-lien" href="/accueil/" title="Accueil Issuru" style="color:var(--gris);margin-right:14px;font-size:.85rem;text-decoration:none">&larr; Issuru</a><a class="marque" href="#/"><i data-i="drone"></i><span>Station Issuru</span></a>
+    <span class="haut-drone" id="haut-drone"></span>
+    <a class="a-bouton principal connecter" href="#/direct" id="bouton-direct"></a>
+  </header>
+  <nav class="barre" id="barre" aria-label="Onglets"></nav>
+  <main id="vue" class="contenu a-pile"></main>
+  <footer class="etat" id="etat"></footer>
+  <script src="vendor/charte/icones.js"></script>
+  <script type="module" src="station.js"></script>
+</body>
+</html>

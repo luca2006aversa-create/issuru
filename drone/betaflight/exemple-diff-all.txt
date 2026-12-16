@@ -1,0 +1,65 @@
+# EXEMPLE — ce n'est PAS la config du drone de Luca. Sert à tester betaflight-lire.mjs.
+# Remplacer par le vrai : Configurator → CLI → diff all → enregistrer dans D:\Tron\drone\betaflight\
+
+# diff all
+
+# version
+# Betaflight / STM32F7X2 (S7X2) 4.4.2 Jun  9 2023 / 02:51:15 (4a4a1f1) MSP API: 1.45
+
+# start the command batch
+batch start
+
+board_name SPEEDYBEEF7V3
+manufacturer_id SPBE
+
+# feature
+feature -RX_PARALLEL_PWM
+feature GPS
+feature TELEMETRY
+feature OSD
+
+# serial
+serial 20 1 115200 57600 0 115200
+serial 0 131073 115200 57600 0 115200
+serial 1 64 115200 57600 0 115200
+serial 5 2 115200 57600 0 115200
+
+# aux
+aux 0 0 0 1700 2100 0 0
+aux 1 1 1 1300 1700 0 0
+aux 2 28 0 1700 2100 0 0
+aux 3 35 2 1700 2100 0 0
+
+# master
+set serialrx_provider = CRSF
+set motor_pwm_protocol = DSHOT600
+set dshot_bidir = OFF
+set small_angle = 25
+set osd_displayport_device = MSP
+set failsafe_procedure = DROP
+set vbat_max_cell_voltage = 430
+set name = TRON
+
+profile 0
+
+# profile 0
+set p_roll = 45
+set i_roll = 80
+set d_roll = 30
+
+rateprofile 0
+
+# rateprofile 0
+set rates_type = ACTUAL
+set roll_rc_rate = 12
+set pitch_rc_rate = 12
+set yaw_rc_rate = 12
+set roll_expo = 30
+set pitch_expo = 30
+set yaw_expo = 20
+set roll_srate = 85
+set pitch_srate = 85
+set yaw_srate = 60
+
+# end the command batch
+batch end

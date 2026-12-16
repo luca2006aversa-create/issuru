@@ -1,0 +1,18 @@
+{
+  "titre": "Verdon · Couloir Samson",
+  "n": 1024,
+  "tuiles": 8,
+  "ortho": 4096,
+  "largeur": 1300,
+  "profondeur": 1300,
+  "min": 599.1,
+  "max": 1001.8,
+  "lidar": true,
+  "arbres": 14305,
+  "source": "IGN Géoplateforme — LiDAR HD (MNT + MNH) + HR.ORTHOIMAGERY.ORTHOPHOTOS (licence ouverte Etalab)",
+  "date": "2026-11-30",
+  "l93": [
+    973209.6,
+    6305094.6
+  ]
+}

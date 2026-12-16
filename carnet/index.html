@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carnet de vols — Issuru</title>
+  <!-- Charte partagée avec la Station (lue sur /station/, jamais modifiée d'ici) -->
+  <link rel="stylesheet" href="/station/vendor/charte/charte.css">
+  <link rel="stylesheet" href="carnet.css">
+</head>
+<body class="a-page carnet">
+  <header class="haut">
+    <span class="marque"><i data-i="drone"></i><span>Carnet de vols</span></span>
+    <div class="a-bascule" id="filtre" role="group" aria-label="Modèle de drone">
+      <!-- un bouton par modèle de drone, posé par carnet.js -->
+    </div>
+    <nav class="liens">
+      <a class="a-bouton fantome" href="/station/"><i data-i="reglages"></i> Station</a>
+      <a class="a-bouton fantome" href="/simulateur/"><i data-i="manette"></i> Simulateur</a>
+    </nav>
+  </header>
+
+  <section class="chiffres" id="chiffres"></section>
+  <section class="carte-bloc">
+    <div class="a-etiquette">Minutes de vol par jour</div>
+    <div id="jours"></div>
+  </section>
+
+  <section class="globe-bloc">
+    <div class="a-rangee globe-haut">
+      <div class="a-etiquette"><i data-i="globe"></i> Où j'ai volé · glisser pour tourner, molette pour zoomer, clic sur un point</div>
+      <div class="a-bascule" id="globe-mode" role="group" aria-label="Rendu du globe">
+        <button data-m="photo" class="on">Photo</button><button data-m="dessin">Dessin</button>
+      </div>
+      <button class="a-bouton fantome" id="globe-monde">Terre entière</button>
+    </div>
+    <div class="globe" id="globe"><div class="globe-info" id="globe-info"></div></div>
+  </section>
+
+  <main class="corps">
+    <aside class="liste" id="liste" aria-label="Vols"></aside>
+    <section class="detail" id="detail"></section>
+  </main>
+
+  <footer class="pied a-discret"><i data-i="cadenas"></i> Vraies positions (SRT du drone ou photos) affichées sur ce PC seulement. Globe hors ligne : image NASA locale, aucune carte en ligne.</footer>
+
+  <script src="/station/vendor/charte/icones.js"></script>
+  <script type="module" src="carnet.js"></script>
+</body>
+</html>

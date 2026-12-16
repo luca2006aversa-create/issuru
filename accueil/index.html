@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issuru</title>
+<link rel="stylesheet" href="/station/vendor/charte/charte.css">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--noir);color:var(--blanc);font-family:'Inter Tight',system-ui,sans-serif}
+main{width:min(880px,92vw)}
+h1{font-size:2rem;margin:0 0 .3rem}
+p.s{color:var(--gris);margin:0 0 2rem}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+a.c{display:block;background:var(--surface);border:1px solid var(--ligne);border-radius:14px;padding:26px;color:inherit;text-decoration:none;transition:.15s}
+a.c:hover,a.c:focus-visible{border-color:var(--orange);background:var(--surface2);outline:none}
+a.c b{display:block;font-size:1.25rem;margin-bottom:.4rem}
+a.c span{color:var(--gris);font-size:.95rem}
+a.c i{display:block;height:6px;width:34px;background:var(--orange);border-radius:3px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Issuru</h1>
+  <p class="s">Ton drone FPV, au même endroit.</p>
+  <div class="cartes">
+    <a class="c" href="/station/"><i></i><b>Station</b><span>Bilan du drone, réglages, OSD, radio</span></a>
+    <a class="c" href="/vols/"><i></i><b>Carnet de vols</b><span>Vidéos et stats de tes vols</span></a>
+    <a class="c" href="/simulateur/"><i></i><b>Simulateur</b><span>S'entraîner au pilotage</span></a>
+    <a class="c" href="/scans/"><i></i><b>Scans 3D</b><span>Les lieux de tes vols en nuage de points</span></a>
+    <a class="c" href="/etude-3d/"><i></i><b>Étude 3D</b><span>Le chemin vers la maquette à 10 cm : essais, IA, images</span></a>
+    <a class="c" href="/globe/"><i></i><b>Terre 3D</b><span>Le globe en relief, tes vols et tes scans</span></a>
+    <a class="c" href="#" id="casque"><i></i><b>Casque</b><span id="casque-t">Tout l'écran du PC dans les Goggles 3 (câble USB-C)</span></a>
+  </div>
+</main>
+<script>
+document.getElementById('casque').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const t = document.getElementById('casque-t');
+  try {
+    const r = await (await fetch('/casque/api/lancer', { method: 'POST' })).json();
+    t.textContent = r.ok ? 'Fenêtre ouverte : branche le câble, puis allume les lunettes.' : 'Échec : ' + (r.erreur || '?');
+  } catch { t.textContent = 'Serveur Issuru injoignable.'; }
+});
+</script>
+</body>
+</html>

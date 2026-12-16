@@ -1,0 +1,14 @@
+{
+ "format": 1,
+ "genere": "2026-12-01T12:26:39.407Z",
+ "drones": [
+  {
+   "id": "drone-2",
+   "nom": "Drone 2",
+   "carte": "FLYWOOF722PROV2",
+   "firmware": "BTFL 4.5.3",
+   "source": "bilan",
+   "fichier": "drone-2.json"
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+  "format": 1,
+  "date": "2026-12-05T05:38:16.343Z",
+  "transport": "COM4",
+  "carte": {
+    "api": "1.46",
+    "firmware": "BTFL",
+    "version": "4.5.3",
+    "cible": "STM32F7X2",
+    "nomCarte": "FLYWOOF722PROV2",
+    "fabricant": "FLWO",
+    "idCarte": "S7X2",
+    "frequenceGyro": 8000,
+    "problemes": {
+      "accNonCalibre": false,
+      "moteursSansProtocole": false,
+      "masque": 0
+    },
+    "build": {
+      "date": "Oct 26 2026",
+      "heure": "09:28:24",
+      "git": "norevis"
+    },
+    "nom": null,
+    "empreinte": "3ae9a33c"
+  },
+  "statut": {
+    "cycleUs": 248,
+    "erreursI2c": 0,
+    "capteurs": {
+      "acc": true,
+      "baro": false,
+      "mag": false,
+      "gps": true,
+      "sonar": false,
+      "gyro": true,
+      "fluxOptique": false,
+      "pitot": false
+    },
+    "modesActifs": [
+      2
+    ],
+    "profilPid": 0,
+    "chargeCpu": 35,
+    "nbProfilsPid": 4,
+    "profilRates": 0,
+    "drapeaux": {
+      "nombre": 26,
+      "masque": 262148,
+      "noms": [
+        "RXLOSS",
+        "GPS"
+      ]
+    },
+    "redemarrageRequis": false,
+    "tempCpu": 62,
+    "modesNoms": [
+      "HORIZON"
+    ]
+  },
+  "mesures": {
+    "echantillons": 22,
+    "batterie": {
+      "cellules": 6,
+      "capacite": 0,
+      "mah": 4,
+      "courant": 0.17,
+      "tension": 22.47,
+      "etat": "ok",
+      "etatCode": 0
+    },
+    "analogique": {
+      "tension": 22.47,
+      "mah": 4,
+      "rssi": 0,
+      "courant": 0.17
+    },
+    "gps": {
+      "fix": false,
+      "satellites": 0,
+      "pdop": 99.99
+    },
+    "dureeMs": 2563,
+    "horizon": {
+      "roulis": 2,
+      "tangage": 0.2
+    },
+    "acc": {
+      "moyenne": [
+        0,
+        0.03,
+        0.99
+      ],
+      "norme": 0.99,
+      "echelle": 2048
+    },
+    "gyro": {
+      "moyenne": [
+        0.03,
+        -0.02,
+        -0.02
+      ],
+      "ecartType": [
+        0.12,
+        0.16,
+        0.07
+      ],
+      "lsbParDps": 16.4
+    }
+  },
+  "cli": {
+    "ok": true,
+    "version": {
+      "firmware": "Betaflight",
+      "cible": "STM32F7X2",
+      "idCarte": "S7X2",
+      "version": "4.5.3",
+      "date": "Oct 26 2026",
+      "heure": "09:28:24",
+      "git": "norevision",
+      "api": "1.46",
+      "nomCarte": "FLYWOOF722PROV2",
+      "fabricant": "FLWO"
+    },
+    "status": {
+      "mcu": "F722",
+      "capteurs": {
+        "gyro": "ICM42688P",
+        "acc": "ICM42688P",
+        "baro": null,
+        "mag": null
+      },
+      "osd": "MSP (53 x 20)",
+      "cpu": 34,
+      "cycleUs": 124,
+      "gyroHz": 8064,
+      "rxHz": 15,
+      "tension": 22.46,
+      "cellules": 6,
+      "etatBatterie": "OK",
+      "gps": "connected, UART2 57600 (set to 57600), configured, version =  M10",
+      "satellites": null,
+      "drapeaux": [
+        "RXLOSS",
+        "CLI",
+        "GPS"
+      ],
+      "config": "CONFIGURED",
+      "erreursI2c": 0,
+      "tempCpu": 62
+    },
+    "diff": "# version\n# Betaflight / STM32F7X2 (S7X2) 4.5.3 Oct 26 2026 / 09:28:24 (norevision) MSP API: 1.46\n# config rev: 92c695a\n\n# start the command batch\nbatch start\n\n# reset configuration to default settings\ndefaults nosave\n\nboard_name FLYWOOF722PROV2\nmanufacturer_id FLWO\n# (ligne masquée par la station : identifiant de la carte)\n# (ligne masquée par la station : identifiant de la carte)\n\n# feature\nfeature GPS\nfeature RANGEFINDER\nfeature TELEMETRY\nfeature LED_STRIP\nfeature OSD\n\n# serial\nserial 1 2 115200 57600 0 115200\nserial 2 131073 115200 57600 0 115200\nserial 4 64 115200 57600 0 115200\n\n# aux\naux 0 0 0 1700 2100 0 0\naux 1 1 2 1700 2100 0 0\naux 2 2 2 1300 1700 0 0\naux 3 46 3 1700 2100 0 0\naux 4 13 7 1700 2100 0 0\naux 5 35 4 1700 2100 0 0\n\n# rxfail\nrxfail 6 s 1900\n\n# master\nset gyro_lpf1_static_hz = 0\nset dyn_notch_count = 1\nset dyn_notch_q = 400\nset gyro_lpf1_dyn_min_hz = 0\nset acc_calibration = -12,-95,22,1\nset baro_hardware = NONE\nset rc_smoothing_auto_factor = 140\nset rc_smoothing_setpoint_cutoff = 25\nset rc_smoothing_feedforward_cutoff = 25\nset serialrx_provider = SBUS\nset dshot_bidir = ON\nset failsafe_delay = 10\nset failsafe_procedure = GPS-RESCUE\nset gps_sbas_mode = AUTO\nset gps_ublox_use_galileo = ON\nset gps_set_home_point_once = ON\nset gps_rescue_throttle_hover = 1270\nset pid_process_denom = 2\nset osd_warn_bitmask = 303103\nset osd_rssi_dbm_alarm = -100\nset osd_cap_alarm = 400\nset osd_vbat_pos = 588\nset osd_link_quality_pos = 2082\nset osd_link_tx_power_pos = 2626\nset osd_rssi_dbm_pos = 2114\nset osd_tim_1_pos = 2498\nset osd_tim_2_pos = 2530\nset osd_throttle_pos = 2606\nset osd_crosshairs_pos = 2393\nset osd_current_pos = 589\nset osd_mah_drawn_pos = 601\nset osd_gps_speed_pos = 3372\nset osd_gps_sats_pos = 2095\nset osd_home_dir_pos = 2138\nset osd_home_dist_pos = 3108\nset osd_flight_dist_pos = 3117\nset osd_altitude_pos = 3436\nset osd_warnings_pos = 14773\nset osd_avg_cell_voltage_pos = 2616\nset i2c1_clockspeed_khz = 100\n\nprofile 0\n\n# profile 0\nset feedforward_averaging = 2_POINT\nset feedforward_smooth_factor = 45\nset feedforward_jitter_factor = 10\nset dyn_idle_min_rpm = 25\n\nprofile 1\n\nprofile 2\n\nprofile 3\n\n# restore original profile selection\nprofile 0\n\nrateprofile 0\n\n# rateprofile 0\nset roll_srate = 80\nset pitch_srate = 80\nset yaw_srate = 75\n\nrateprofile 1\n\nrateprofile 2\n\nrateprofile 3\n\n# restore original rateprofile selection\nrateprofile 0\n\n# save configuration\nsave\n",
+    "diffComplet": true,
+    "textes": {
+      "version": "# Betaflight / STM32F7X2 (S7X2) 4.5.3 Oct 26 2026 / 09:28:24 (norevision) MSP API: 1.46\n# config rev: 92c695a\n# board: manufacturer_id: FLWO, board_name: FLYWOOF722PROV2\n",
+      "status": "MCU F722 Clock=216MHz, Vref=3.27V, Core temp=62degC\nStack size: 2048, Stack address: 0x20010000\nConfiguration: CONFIGURED, size: 3781, max available: 16384\nDevices detected: SPI:1, I2C:0\nGyros detected: gyro 1 locked dma\nGYRO=ICM42688P, ACC=ICM42688P\nOSD: MSP (53 x 20)\nBUILD KEY: 74ebad6e55878139d7d91830c9ae0505 (4.5.3)\nSystem Uptime: 70 seconds\nCPU:34%, cycle time: 124, GYRO rate: 8064, RX rate: 15, System rate: 9\nVoltage: 2246 * 0.01V (6S battery - OK)\nI2C Errors: 0\nFLASH: JEDEC ID=0x00ef4018 16M\n# (ligne masquée par la station : position GPS)\nArming disable flags: RXLOSS CLI GPS\n"
+    },
+    "raison": null,
+    "sortieConfirmee": false,
+    "sortie": "redemarrage"
+  },
+  "liaison": {
+    "envoyees": 78,
+    "recues": 78,
+    "refusees": 0,
+    "sansReponse": 0,
+    "crcFaux": 0,
+    "parasites": 0
+  },
+  "remarques": [
+    "Fin du bilan : la carte a redémarré en sortant du CLI (normal en Betaflight 4.5 ; rien n'a été enregistré, les réglages sont inchangés)."
+  ],
+  "interrompu": false,
+  "erreurs": [],
+  "diagnostic": {
+    "verdict": "attention",
+    "points": [
+      {
+        "sujet": "manette",
+        "niveau": "attention",
+        "titre": "Pas de signal radio",
+        "detail": "",
+        "conseil": "Manette allumée ? O3 alimenté par une batterie ? Bind fait ?"
+      },
+      {
+        "sujet": "armement",
+        "niveau": "attention",
+        "titre": "Pas assez de satellites pour le retour GPS",
+        "detail": "",
+        "conseil": "Dehors, attendre plus de satellites."
+      },
+      {
+        "sujet": "gps",
+        "niveau": "info",
+        "titre": "GPS : 0 satellites",
+        "detail": "Normal à l'intérieur.",
+        "conseil": "Dehors, attendre au moins 8 satellites avant de voler (retour GPS)."
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "info",
+        "titre": "small_angle = 25° : le drone refuse d'armer s'il penche plus de 25°.",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "station",
+        "niveau": "info",
+        "titre": "Fin du bilan : la carte a redémarré en sortant du CLI (normal en Betaflight 4.5 ; rien n'a été enregistré, les réglages sont inchangés).",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "carte",
+        "niveau": "ok",
+        "titre": "Betaflight 4.5.3 · FLYWOOF722PROV2",
+        "detail": "API MSP 1.46",
+        "conseil": ""
+      },
+      {
+        "sujet": "capteurs",
+        "niveau": "ok",
+        "titre": "Capteurs : gyro ICM42688P, accéléro, GPS",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "horizon",
+        "niveau": "ok",
+        "titre": "Horizon à plat",
+        "detail": "roulis 2° · tangage 0.2°",
+        "conseil": ""
+      },
+      {
+        "sujet": "gyro",
+        "niveau": "ok",
+        "titre": "Gyroscope calme au repos",
+        "detail": "dérive 0 °/s · bruit 0.2 °/s (22 mesures)",
+        "conseil": ""
+      },
+      {
+        "sujet": "batterie",
+        "niveau": "ok",
+        "titre": "Batterie correcte",
+        "detail": "6S · 22.47 V · 3.74 V par cellule",
+        "conseil": ""
+      },
+      {
+        "sujet": "processeur",
+        "niveau": "ok",
+        "titre": "Processeur normal",
+        "detail": "charge 35 % · 62 °C · boucle 4 kHz",
+        "conseil": ""
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "ok",
+        "titre": "Réglages lus (diff all)",
+        "detail": "3 ports · 6 modes · rates max 800/800/750 °/s · moteurs DSHOT600 (défaut)",
+        "conseil": ""
+      }
+    ],
+    "resume": "2 point(s) à regarder."
+  },
+  "source": "COM4 (STM32)",
+  "drone": {
+    "nom": "Drone 2",
+    "dossier": "drone-2",
+    "nouveau": false
+  },
+  "fichiers": {
+    "bilan": "bilans/drone-2/2026-12-05_12-38.json",
+    "rapport": "bilans/drone-2/2026-12-05_12-38.md",
+    "diff": "betaflight/drone-2/2026-12-03_11-37_diff-all.txt",
+    "diffNouveau": false
+  }
+}

@@ -1,0 +1,116 @@
+{
+ "site": "essai",
+ "titre": "Site d essai (factice)",
+ "repere": "metres locaux, X est, Y nord, Z haut",
+ "emprise": [
+  -150,
+  -150,
+  150,
+  150
+ ],
+ "photos": "photos/",
+ "zones_etude": [
+  {
+   "id": "ilot-nord",
+   "titre": "Îlot nord",
+   "centre": [
+    27,
+    68
+   ],
+   "emprise": [
+    17,
+    58,
+    37,
+    78
+   ]
+  },
+  {
+   "id": "bas",
+   "titre": "Bas du site",
+   "centre": [
+    0,
+    -100
+   ],
+   "emprise": [
+    -60,
+    -120,
+    60,
+    -80
+   ]
+  }
+ ],
+ "couches": [
+  {
+   "id": "drone",
+   "titre": "Tracé du drone",
+   "groupe": "drone",
+   "type": "poses",
+   "fichier": "poses.json",
+   "n": 72,
+   "visible_defaut": true
+  },
+  {
+   "id": "nuage",
+   "titre": "Nuage de points",
+   "groupe": "nuage",
+   "type": "nuage",
+   "fichier": "nuage.bin",
+   "n": 58000,
+   "taille_point": 0.35,
+   "visible_defaut": true
+  },
+  {
+   "id": "surface",
+   "titre": "Surface du sol",
+   "groupe": "surface",
+   "type": "maillage",
+   "fichier": "surface.bin",
+   "nv": 1681,
+   "nf": 3200,
+   "couleurs": true,
+   "visible_defaut": false
+  },
+  {
+   "id": "volumes",
+   "titre": "Blocs (essai)",
+   "groupe": "volumes",
+   "type": "maillage",
+   "fichier": "volumes.bin",
+   "nv": 72,
+   "nf": 36,
+   "couleurs": true,
+   "objets": [
+    {
+     "id": "b1",
+     "debut_face": 0,
+     "nb_faces": 12
+    },
+    {
+     "id": "b2",
+     "debut_face": 12,
+     "nb_faces": 12
+    },
+    {
+     "id": "b3",
+     "debut_face": 24,
+     "nb_faces": 12
+    }
+   ],
+   "visible_defaut": true
+  },
+  {
+   "id": "grille",
+   "titre": "Grille îlot nord (essai)",
+   "groupe": "etude",
+   "type": "grille",
+   "fichier": "grille.bin",
+   "n": 22801,
+   "x0": -150.0,
+   "y0": -150.0,
+   "pas": 2.0,
+   "nx": 151,
+   "ny": 151,
+   "visible_defaut": false
+  }
+ ]
+}

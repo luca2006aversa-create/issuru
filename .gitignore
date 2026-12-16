@@ -1,0 +1,23 @@
+# Dépôt Issuru : seulement la partie web et les outils légers.
+# Jamais en ligne : vols (GPS), scans bruts, partage, données lourdes du terrain.
+vols/
+scans/
+partage/
+_archives/
+terrain/donnees/s5/
+
+# Environnements Python et logiciels externes (plusieurs Go)
+outils/ia-3d/
+outils/ia-gpu/
+outils/externes/
+__pycache__/
+
+# Réglages de l'assistant (chemins privés du PC)
+.claude/
+CLAUDE.md
+
+# Fichiers privés : origine GPS, notes locales, secrets
+*.local.txt
+origine-*
+.env*
+*.log

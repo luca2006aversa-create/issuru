@@ -1,0 +1,27 @@
+/* Station Issuru — carte en direct (charte sombre, une seule couleur : orange) */
+.tete { display: flex; align-items: center; gap: var(--e4); padding: var(--e4) var(--e5); flex-wrap: wrap; }
+.tete h1 { font-size: var(--t-titre); margin: 0; display: flex; gap: var(--e2); align-items: center; }
+.tete .a-bascule { margin-left: auto; }
+.marque { display: flex; gap: var(--e2); align-items: center; color: var(--gris); text-decoration: none; }
+.pied { padding: var(--e4) var(--e5); }
+
+.direct-grille {
+  display: grid; gap: var(--e4); padding: 0 var(--e5) var(--e5);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "vol carte" "chiffres chiffres";
+}
+.vol { grid-area: vol; display: flex; flex-direction: column; gap: var(--e3); }
+.carte { grid-area: carte; display: flex; flex-direction: column; gap: var(--e3); }
+.chiffres { grid-area: chiffres; display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.chiffres .large { grid-column: span 2; }
+.chiffres .a-chiffre { font-size: 32px; display: block; }
+
+#sim { width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--ligne); border-radius: var(--r-petit); background: var(--noir); }
+#toile { width: 100%; flex: 1; min-height: 360px; background: var(--noir); border: 1px solid var(--ligne); border-radius: var(--r-petit); }
+.outils { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }
+.aide { margin: 0; }
+
+@media (max-width: 1000px) {
+  .direct-grille { grid-template-columns: 1fr; grid-template-areas: "vol" "carte" "chiffres"; padding: 0 var(--e3) var(--e4); }
+  .chiffres .large { grid-column: auto; }
+}

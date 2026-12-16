@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visionneuse terrain</title>
+<link rel="stylesheet" href="/etude-3d/vendor/charte/charte.css">
+<link rel="stylesheet" href="terrain.css">
+</head>
+<body class="terrain">
+<header class="haut">
+  <strong class="titre-site" id="titre-site">Chargement…</strong>
+  <label class="zone-choix">Zone
+    <select id="zone"><option value="">Tout le site</option></select>
+  </label>
+  <div class="seg" role="group" aria-label="Mode de vue">
+    <button type="button" data-mode="2d" title="Vue de dessus (T)">2D</button>
+    <button type="button" data-mode="3d" title="Vue en perspective (T)">3D</button>
+  </div>
+  <button type="button" class="bouton" id="b-cible" title="Cliquer sur le sol pour poser une cible (C)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>
+    Cible
+  </button>
+  <button type="button" class="bouton" id="b-recentrer" title="Revenir au site entier (R)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    Recentrer
+  </button>
+  <button type="button" class="bouton bouton-petit" id="b-gauche" aria-label="Afficher ou cacher les couches">Couches</button>
+  <button type="button" class="bouton bouton-petit" id="b-droite" aria-label="Afficher ou cacher les infos">Infos</button>
+</header>
+
+<div class="corps">
+  <aside class="panneau gauche" id="gauche">
+    <h2>Couches</h2>
+    <div id="couches"></div>
+  </aside>
+
+  <main class="vue" id="vue">
+    <canvas id="toile" aria-label="Vue du terrain"></canvas>
+    <div class="nord" id="nord" title="Nord">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L29 30 L20 25 L11 30 Z"/></svg>
+      <span>N</span>
+    </div>
+    <div class="echelle" id="echelle"><div class="trait" id="echelle-trait"></div><span id="echelle-txt"></span></div>
+    <div class="lecture" id="lecture"></div>
+    <div class="etat" id="etat" role="status"></div>
+    <div class="aide">Glisser : déplacer · Molette : zoom · Clic droit : tourner (2D) ou orbiter (3D) · T 2D/3D · R recentrer · C cible</div>
+  </main>
+
+  <aside class="panneau droite" id="droite">
+    <nav class="onglets" role="tablist">
+      <button type="button" role="tab" data-onglet="images" aria-selected="true">Images</button>
+      <button type="button" role="tab" data-onglet="avancement" aria-selected="false">Avancement</button>
+      <button type="button" role="tab" data-onglet="zone" aria-selected="false">Zone</button>
+    </nav>
+    <section class="onglet" id="onglet-images"></section>
+    <section class="onglet" id="onglet-avancement" hidden></section>
+    <section class="onglet" id="onglet-zone" hidden></section>
+  </aside>
+</div>
+
+<div class="voile" id="voile" hidden>
+  <button type="button" class="fermer" id="voile-fermer" aria-label="Fermer">Fermer</button>
+  <img alt="">
+  <p></p>
+</div>
+
+<script type="module" src="terrain.js"></script>
+</body>
+</html>

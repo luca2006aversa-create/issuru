@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "date": "2026-12-01T12:28:20.181Z",
+  "transport": "simulation",
+  "carte": {
+    "api": "1.47",
+    "firmware": "BTFL",
+    "version": "2026.6.2",
+    "cible": "STM32F405",
+    "nomCarte": "SIMULATEUR",
+    "fabricant": "SIMU",
+    "idCarte": "S405",
+    "frequenceGyro": 8000,
+    "problemes": {
+      "accNonCalibre": false,
+      "moteursSansProtocole": false,
+      "masque": 0
+    },
+    "build": {
+      "date": "Jun 10 2026",
+      "heure": "09:12:44",
+      "git": "a1b2c3d"
+    },
+    "nom": "SIMU",
+    "empreinte": "cf86162d"
+  },
+  "statut": {
+    "cycleUs": 125,
+    "erreursI2c": 0,
+    "capteurs": {
+      "acc": true,
+      "baro": false,
+      "mag": false,
+      "gps": true,
+      "sonar": false,
+      "gyro": true,
+      "fluxOptique": false,
+      "pitot": false
+    },
+    "modesActifs": [],
+    "profilPid": 0,
+    "chargeCpu": 12,
+    "nbProfilsPid": 4,
+    "profilRates": 0,
+    "drapeaux": {
+      "nombre": 30,
+      "masque": 0,
+      "noms": []
+    },
+    "redemarrageRequis": false,
+    "tempCpu": 41,
+    "modesNoms": []
+  },
+  "mesures": {
+    "echantillons": 21,
+    "batterie": {
+      "cellules": 4,
+      "capacite": 1500,
+      "mah": 0,
+      "courant": 0.45,
+      "tension": 16.4,
+      "etat": "ok",
+      "etatCode": 0
+    },
+    "analogique": {
+      "tension": 16.4,
+      "mah": 0,
+      "rssi": 0,
+      "courant": 0.45
+    },
+    "gps": {
+      "fix": true,
+      "satellites": 11,
+      "pdop": 1.1
+    },
+    "dureeMs": 2574,
+    "horizon": {
+      "roulis": 0.01,
+      "tangage": 0.3
+    },
+    "acc": {
+      "moyenne": [
+        0,
+        0,
+        1
+      ],
+      "norme": 1,
+      "echelle": 2048
+    },
+    "gyro": {
+      "moyenne": [
+        0.5,
+        -0.4,
+        0.27
+      ],
+      "ecartType": [
+        0.6,
+        0.66,
+        0.72
+      ],
+      "lsbParDps": 16.4
+    },
+    "manette": {
+      "canaux": [
+        1501,
+        1499,
+        1500,
+        988,
+        1000,
+        1000,
+        1000,
+        1000,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ]
+    }
+  },
+  "cli": {
+    "ok": true,
+    "version": {
+      "firmware": "Betaflight",
+      "cible": "STM32F405",
+      "idCarte": "S405",
+      "version": "2026.6.2",
+      "date": "Jun 10 2026",
+      "heure": "09:12:44",
+      "git": "a1b2c3d",
+      "api": "1.47",
+      "nomCarte": "SIMULATEUR",
+      "fabricant": "SIMU"
+    },
+    "status": {
+      "mcu": "F405",
+      "capteurs": {
+        "gyro": "ICM42688P",
+        "acc": "ICM42688P",
+        "baro": "aucun",
+        "mag": null
+      },
+      "osd": "MSP (53 x 20)",
+      "cpu": 12,
+      "cycleUs": 125,
+      "gyroHz": 8000,
+      "rxHz": 0,
+      "tension": 16.4,
+      "cellules": 4,
+      "etatBatterie": "OK",
+      "gps": "connected, UART3 115200 (set to AUTO), configured",
+      "satellites": 11,
+      "drapeaux": [
+        "CLI"
+      ],
+      "config": "CONFIGURED",
+      "erreursI2c": 0,
+      "tempCpu": 41
+    },
+    "diff": "# version\n# Betaflight / STM32F405 (S405) 2026.6.2 Jun 10 2026 / 09:12:44 (a1b2c3d) MSP API: 1.47\n# config rev: 3e1a9c4\n\n# start the command batch\nbatch start\n\n# reset configuration to default settings\ndefaults nosave\n\nboard_name SIMULATEUR\nmanufacturer_id SIMU\n# (ligne masquée par la station : identifiant de la carte)\n\n# name: SIMU\n\n# feature\nfeature RX_SERIAL\nfeature TELEMETRY\nfeature OSD\nfeature GPS\n\n# serial\nserial 20 1 115200 57600 0 115200\nserial 0 64 115200 57600 0 115200\nserial 1 1 115200 57600 0 115200\nserial 2 2 115200 57600 0 115200\n\n# aux\naux 0 0 0 1700 2100 0 0\naux 1 1 1 1300 1700 0 0\naux 2 13 2 1700 2100 0 0\naux 3 35 3 1700 2100 0 0\naux 4 46 2 1300 1700 0 0\n\n# waypoint\n# (ligne masquée par la station : position GPS)\n\n# master\nset serialrx_provider = CRSF\nset motor_pwm_protocol = DSHOT600\nset dshot_bidir = ON\nset osd_displayport_device = MSP\nset displayport_msp_serial = 1\nset vcd_video_system = HD\nset osd_gps_lat_pos = 2453\nset osd_gps_lon_pos = 2485\nset craft_name = SIMU\n\nprofile 0\n\nrateprofile 0\n\n# rateprofile 0\nset roll_srate = 67\nset pitch_srate = 67\nset yaw_srate = 60\n\n# save configuration\nsave\n\n# end the command batch\nbatch end\n",
+    "diffComplet": true,
+    "textes": {
+      "version": "# Betaflight / STM32F405 (S405) 2026.6.2 Jun 10 2026 / 09:12:44 (a1b2c3d) MSP API: 1.47\n# config rev: 3e1a9c4\n# board: manufacturer_id: SIMU, board_name: SIMULATEUR\n",
+      "status": "MCU: F405 CLK=168MHz, Vref=3.30V, Core temp=41degC\nCONFIG: CONFIGURED (3412b / 16384b), last reset: POWER\nDEVICES DETECTED: SPI=1 (0 errors), I2C=0 (0 errors)\nGYRO: (1) ICM42688P enabled locked dma\nACC: ICM42688P\nBARO: NONE\nOSD: MSP (53 x 20)\nCPU:12%, cycle time: 125, GYRO rate: 8000, RX rate: 0, System rate: 1000\nVoltage: 16.40V (4S battery - OK)\n# (ligne masquée par la station : position GPS)\n# (ligne masquée par la station : position GPS)\nArming disable flags: CLI\n"
+    },
+    "raison": null,
+    "sortieConfirmee": true,
+    "sortie": "sans-redemarrage"
+  },
+  "liaison": {
+    "envoyees": 75,
+    "recues": 75,
+    "refusees": 0,
+    "sansReponse": 0,
+    "crcFaux": 0,
+    "parasites": 0
+  },
+  "remarques": [],
+  "interrompu": false,
+  "erreurs": [],
+  "diagnostic": {
+    "verdict": "ok",
+    "points": [
+      {
+        "sujet": "reglages",
+        "niveau": "info",
+        "titre": "small_angle = 25° : le drone refuse d'armer s'il penche plus de 25°.",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "carte",
+        "niveau": "ok",
+        "titre": "Betaflight 2026.6.2 · SIMULATEUR",
+        "detail": "API MSP 1.47 · nom « SIMU »",
+        "conseil": ""
+      },
+      {
+        "sujet": "capteurs",
+        "niveau": "ok",
+        "titre": "Capteurs : gyro ICM42688P, accéléro, GPS",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "horizon",
+        "niveau": "ok",
+        "titre": "Horizon à plat",
+        "detail": "roulis 0° · tangage 0.3°",
+        "conseil": ""
+      },
+      {
+        "sujet": "gyro",
+        "niveau": "ok",
+        "titre": "Gyroscope calme au repos",
+        "detail": "dérive 0.5 °/s · bruit 0.7 °/s (21 mesures)",
+        "conseil": ""
+      },
+      {
+        "sujet": "batterie",
+        "niveau": "ok",
+        "titre": "Batterie correcte",
+        "detail": "4S · 16.4 V · 4.1 V par cellule",
+        "conseil": ""
+      },
+      {
+        "sujet": "manette",
+        "niveau": "ok",
+        "titre": "Manette reçue : 16 canaux",
+        "detail": "roulis 1501 · tangage 1499 · lacet 1500 · gaz 988 µs",
+        "conseil": ""
+      },
+      {
+        "sujet": "gps",
+        "niveau": "ok",
+        "titre": "GPS : 11 satellites",
+        "detail": "Position trouvée (non affichée).",
+        "conseil": ""
+      },
+      {
+        "sujet": "processeur",
+        "niveau": "ok",
+        "titre": "Processeur normal",
+        "detail": "charge 12 % · 41 °C · boucle 8 kHz",
+        "conseil": ""
+      },
+      {
+        "sujet": "armement",
+        "niveau": "ok",
+        "titre": "Aucune raison de refus d'armer",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "ok",
+        "titre": "Réglages lus (diff all)",
+        "detail": "4 ports · 5 modes · rates max 670/670/600 °/s · moteurs DSHOT600",
+        "conseil": ""
+      }
+    ],
+    "resume": "Tout va bien."
+  },
+  "source": "simulation : gps",
+  "drone": {
+    "nom": "SIMU",
+    "dossier": "simu",
+    "nouveau": false
+  },
+  "fichiers": {
+    "bilan": "bilans/simu/2026-12-01_19-28_2.json",
+    "rapport": "bilans/simu/2026-12-01_19-28_2.md",
+    "diff": "betaflight/simu/2026-12-01_19-28_2_diff-all.txt",
+    "diffNouveau": true
+  }
+}

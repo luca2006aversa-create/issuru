@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "date": "2026-12-03T05:00:19.696Z",
+  "transport": "COM4",
+  "carte": {
+    "api": "1.46",
+    "firmware": "BTFL",
+    "version": "4.5.3",
+    "cible": "STM32F7X2",
+    "nomCarte": "FLYWOOF722PROV2",
+    "fabricant": "FLWO",
+    "idCarte": "S7X2",
+    "frequenceGyro": 8000,
+    "problemes": {
+      "accNonCalibre": false,
+      "moteursSansProtocole": false,
+      "masque": 0
+    },
+    "build": {
+      "date": "Oct 26 2026",
+      "heure": "09:28:24",
+      "git": "norevis"
+    },
+    "nom": null,
+    "empreinte": "3ae9a33c"
+  },
+  "statut": {
+    "cycleUs": 248,
+    "erreursI2c": 0,
+    "capteurs": {
+      "acc": true,
+      "baro": false,
+      "mag": false,
+      "gps": true,
+      "sonar": false,
+      "gyro": true,
+      "fluxOptique": false,
+      "pitot": false
+    },
+    "modesActifs": [
+      2
+    ],
+    "profilPid": 0,
+    "chargeCpu": 35,
+    "nbProfilsPid": 4,
+    "profilRates": 0,
+    "drapeaux": {
+      "nombre": 26,
+      "masque": 262148,
+      "noms": [
+        "RXLOSS",
+        "GPS"
+      ]
+    },
+    "redemarrageRequis": false,
+    "tempCpu": 53,
+    "modesNoms": [
+      "HORIZON"
+    ]
+  },
+  "mesures": {
+    "echantillons": 22,
+    "batterie": {
+      "cellules": 6,
+      "capacite": 0,
+      "mah": 1,
+      "courant": 0.29,
+      "tension": 22.74,
+      "etat": "ok",
+      "etatCode": 0
+    },
+    "analogique": {
+      "tension": 22.74,
+      "mah": 1,
+      "rssi": 0,
+      "courant": 0.29
+    },
+    "gps": {
+      "fix": false,
+      "satellites": 5,
+      "pdop": 6.44
+    },
+    "dureeMs": 2557,
+    "horizon": {
+      "roulis": 2.6,
+      "tangage": 0.2
+    },
+    "acc": {
+      "moyenne": [
+        0,
+        0.04,
+        0.99
+      ],
+      "norme": 0.99,
+      "echelle": 2048
+    },
+    "gyro": {
+      "moyenne": [
+        0.02,
+        0,
+        0.04
+      ],
+      "ecartType": [
+        0.04,
+        0.07,
+        0.04
+      ],
+      "lsbParDps": 16.4
+    }
+  },
+  "cli": {
+    "ok": false,
+    "raison": "CLI non demandé (--sans-cli)."
+  },
+  "liaison": {
+    "envoyees": 78,
+    "recues": 78,
+    "refusees": 0,
+    "sansReponse": 0,
+    "crcFaux": 0,
+    "parasites": 0
+  },
+  "remarques": [],
+  "interrompu": false,
+  "erreurs": [],
+  "diagnostic": {
+    "verdict": "attention",
+    "points": [
+      {
+        "sujet": "manette",
+        "niveau": "attention",
+        "titre": "Pas de signal radio",
+        "detail": "",
+        "conseil": "Manette allumée ? O3 alimenté par une batterie ? Bind fait ?"
+      },
+      {
+        "sujet": "armement",
+        "niveau": "attention",
+        "titre": "Pas assez de satellites pour le retour GPS",
+        "detail": "",
+        "conseil": "Dehors, attendre plus de satellites."
+      },
+      {
+        "sujet": "gps",
+        "niveau": "info",
+        "titre": "GPS : 5 satellites",
+        "detail": "Normal à l'intérieur.",
+        "conseil": "Dehors, attendre au moins 8 satellites avant de voler (retour GPS)."
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "info",
+        "titre": "Réglages pas lus",
+        "detail": "CLI non demandé (--sans-cli).",
+        "conseil": ""
+      },
+      {
+        "sujet": "carte",
+        "niveau": "ok",
+        "titre": "Betaflight 4.5.3 · FLYWOOF722PROV2",
+        "detail": "API MSP 1.46",
+        "conseil": ""
+      },
+      {
+        "sujet": "capteurs",
+        "niveau": "ok",
+        "titre": "Capteurs : gyro, accéléro, GPS",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "horizon",
+        "niveau": "ok",
+        "titre": "Horizon à plat",
+        "detail": "roulis 2.6° · tangage 0.2°",
+        "conseil": ""
+      },
+      {
+        "sujet": "gyro",
+        "niveau": "ok",
+        "titre": "Gyroscope calme au repos",
+        "detail": "dérive 0 °/s · bruit 0.1 °/s (22 mesures)",
+        "conseil": ""
+      },
+      {
+        "sujet": "batterie",
+        "niveau": "ok",
+        "titre": "Batterie correcte",
+        "detail": "6S · 22.74 V · 3.79 V par cellule",
+        "conseil": ""
+      },
+      {
+        "sujet": "processeur",
+        "niveau": "ok",
+        "titre": "Processeur normal",
+        "detail": "charge 35 % · 53 °C · boucle 4 kHz",
+        "conseil": ""
+      }
+    ],
+    "resume": "2 point(s) à regarder."
+  },
+  "source": "COM4 (STM32)",
+  "drone": {
+    "nom": "Drone 2",
+    "dossier": "drone-2",
+    "nouveau": false
+  },
+  "fichiers": {
+    "bilan": "bilans/drone-2/2026-12-03_12-00.json",
+    "rapport": "bilans/drone-2/2026-12-03_12-00.md",
+    "diff": null,
+    "diffNouveau": null
+  }
+}

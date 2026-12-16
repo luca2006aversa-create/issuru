@@ -1,0 +1,18 @@
+{
+  "titre": "Verdon · alentours",
+  "n": 1024,
+  "tuiles": 8,
+  "ortho": 4096,
+  "largeur": 10000,
+  "profondeur": 10000,
+  "min": 564.2,
+  "max": 1817.3,
+  "lidar": false,
+  "arbres": 0,
+  "l93": [
+    973209.6,
+    6305094.6
+  ],
+  "source": "IGN Géoplateforme — ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES + HR.ORTHOIMAGERY.ORTHOPHOTOS (licence ouverte Etalab)",
+  "date": "2026-11-30"
+}

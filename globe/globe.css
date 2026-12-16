@@ -1,0 +1,49 @@
+html, body { margin: 0; height: 100%; background: var(--noir); color: var(--blanc); font-family: var(--police); overflow: hidden; }
+#globe { position: fixed; inset: 0; }
+.cesium-viewer-bottom { opacity: .55; }
+.cesium-widget-credits { font-size: 11px; }
+
+.panneau {
+  position: fixed; top: 12px; left: 12px; width: 280px; max-height: calc(100vh - 24px);
+  display: flex; flex-direction: column; gap: 10px; padding: 14px;
+  background: rgba(14, 14, 14, .92); border: 1px solid var(--ligne); border-radius: var(--r);
+  font-size: 14px; box-sizing: border-box;
+}
+.panneau header { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.panneau header .retour { margin-left: auto; color: var(--gris); }
+.panneau header .retour:hover { color: var(--blanc); }
+.a-icone svg { width: 1.1em; height: 1.1em; vertical-align: -.18em; }
+
+.groupe { display: flex; flex-direction: column; gap: 6px; }
+.groupe button, footer button {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+  background: var(--surface2); color: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--r-petit);
+  font: inherit; cursor: pointer; text-align: left;
+}
+.groupe button small { margin-left: auto; color: var(--gris); font-size: 12px; }
+.groupe button.actif { border-color: var(--orange); background: var(--orange-doux); }
+.groupe button:hover, footer button:hover { border-color: var(--gris); }
+.note { margin: 0; color: var(--orange); font-size: 12px; }
+
+.bascule { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.bascule input { accent-color: var(--orange); width: 16px; height: 16px; }
+.bascule span { margin-left: auto; color: var(--gris); font-size: 12px; }
+
+h2 { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--gris); }
+.liste { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 60px; }
+.liste li { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-radius: 6px; cursor: pointer; }
+.liste li:hover { background: var(--surface2); }
+.liste li small { margin-left: auto; color: var(--gris); font-size: 12px; }
+.liste li .a-icone { color: var(--gris); }
+.liste li.trace .a-icone { color: var(--orange); }
+
+footer { display: flex; align-items: center; gap: 8px; color: var(--gris); font-size: 12px; }
+footer button { min-height: 30px; font-size: 12px; }
+
+.sonde {
+  position: fixed; right: 12px; bottom: 34px; padding: 6px 10px; border-radius: var(--r-petit);
+  background: rgba(14, 14, 14, .85); border: 1px solid var(--ligne); font: 13px var(--police-code); color: var(--blanc);
+}
+.sonde:empty { display: none; }
+.etat { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); color: var(--gris); font-size: 13px; }
+.etat:empty { display: none; }

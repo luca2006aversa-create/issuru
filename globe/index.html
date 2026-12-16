@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issuru · Terre 3D</title>
+<link rel="stylesheet" href="/station/vendor/charte/charte.css">
+<link rel="stylesheet" href="globe.css">
+<script src="/station/vendor/charte/icones.js"></script>
+</head>
+<body>
+<div id="globe"></div>
+
+<aside class="panneau" id="panneau">
+  <header>
+    <i class="a-icone" data-i="globe"></i>
+    <b>Terre 3D</b>
+    <a class="retour" href="/accueil/" title="Accueil Issuru"><i class="a-icone" data-i="maison"></i></a>
+  </header>
+
+  <div class="groupe" role="group" aria-label="Fond">
+    <button data-mode="topo" class="actif"><i class="a-icone" data-i="carte"></i> Topo <small>hors ligne</small></button>
+    <button data-mode="satellite"><i class="a-icone" data-i="image"></i> Satellite + topo <small>en ligne</small></button>
+  </div>
+  <p class="note" id="note-ligne" hidden><i class="a-icone" data-i="alerte"></i> En ligne : le service d'images voit la zone regardée.</p>
+
+  <label class="bascule"><input type="checkbox" id="courbes" checked> Courbes de niveau <span id="pas"></span></label>
+  <label class="bascule"><input type="checkbox" id="ombre" checked> Relief ombré</label>
+  <label class="bascule"><input type="checkbox" id="vols-on" checked> Vols et tracés</label>
+  <label class="bascule"><input type="checkbox" id="scans-on" checked> Scans 3D</label>
+
+  <h2>Sorties <span id="nb"></span></h2>
+  <ul class="liste" id="liste"></ul>
+
+  <footer>
+    <span>Moteur 3D :</span>
+    <button id="moteur" title="Basculer entre la copie du PC et la version web"></button>
+  </footer>
+</aside>
+
+<div class="sonde" id="sonde"></div>
+<div class="etat" id="etat">Chargement du globe…</div>
+
+<script type="module" src="globe.js"></script>
+</body>
+</html>

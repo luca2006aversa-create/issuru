@@ -1,0 +1,63 @@
+# version
+# Betaflight / STM32F405 (S405) 2026.6.2 Jun 10 2026 / 09:12:44 (a1b2c3d) MSP API: 1.47
+# config rev: 3e1a9c4
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name SIMULATEUR
+manufacturer_id SIMU
+# (ligne masquée par la station : identifiant de la carte)
+
+# name: SIMU
+
+# feature
+feature RX_SERIAL
+feature TELEMETRY
+feature OSD
+feature GPS
+
+# serial
+serial 20 1 115200 57600 0 115200
+serial 0 64 115200 57600 0 115200
+serial 1 1 115200 57600 0 115200
+serial 2 2 115200 57600 0 115200
+
+# aux
+aux 0 0 0 1700 2100 0 0
+aux 1 1 1 1300 1700 0 0
+aux 2 13 2 1700 2100 0 0
+aux 3 35 3 1700 2100 0 0
+aux 4 46 2 1300 1700 0 0
+
+# waypoint
+# (ligne masquée par la station : position GPS)
+
+# master
+set serialrx_provider = CRSF
+set motor_pwm_protocol = DSHOT600
+set dshot_bidir = ON
+set osd_displayport_device = MSP
+set displayport_msp_serial = 1
+set vcd_video_system = HD
+set osd_gps_lat_pos = 2453
+set osd_gps_lon_pos = 2485
+set craft_name = SIMU
+
+profile 0
+
+rateprofile 0
+
+# rateprofile 0
+set roll_srate = 67
+set pitch_srate = 67
+set yaw_srate = 60
+
+# save configuration
+save
+
+# end the command batch
+batch end

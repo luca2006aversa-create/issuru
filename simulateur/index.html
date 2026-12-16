@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issuru · Simulateur FPV</title>
+<link rel="icon" href="icone.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --noir:#000; --surface:#0e0e0e; --surface2:#171717; --ligne:#2a2a2a; --blanc:#fff; --gris:#8c8c8c; --orange:#ff5a1f; --r:12px; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--noir); color:var(--blanc); font-family:'Inter Tight', system-ui, sans-serif; overflow:hidden; }
+  canvas#scene { display:block; width:100vw; height:100vh; }
+
+  /* ---- OSD ---- */
+  .osd { position:fixed; inset:0; pointer-events:none; text-shadow:0 0 4px #000, 0 0 2px #000; font-weight:600; }
+  .osd .coin { position:absolute; font-size:15px; line-height:1.5; letter-spacing:.02em; }
+  .tl { top:16px; left:18px; } .tr { top:16px; right:18px; text-align:right; } .bl { bottom:18px; left:18px; } .br { bottom:18px; right:18px; text-align:right; }
+  .tc { top:16px; left:50%; transform:translateX(-50%); text-align:center; }
+  .gros { font-size:26px; font-weight:800; }
+  .orange { color:var(--orange); } .gris { color:var(--gris); }
+  .etat { display:inline-block; padding:2px 10px; border-radius:6px; background:#000a; border:1px solid var(--ligne); }
+  .etat.arme { border-color:var(--orange); color:var(--orange); }
+  .viseur { position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; }
+  .viseur::before, .viseur::after { content:''; position:absolute; background:#fffc; }
+  .viseur::before { left:10px; top:0; width:2px; height:22px; } .viseur::after { top:10px; left:0; height:2px; width:22px; }
+  .message { position:absolute; left:50%; top:62%; transform:translateX(-50%); font-size:20px; font-weight:800; text-align:center; background:#000c; padding:10px 18px; border-radius:var(--r); border:1px solid var(--orange); display:none; max-width:90vw; }
+  .gaz { width:14px; height:140px; border:1px solid #fff8; border-radius:4px; position:relative; margin-top:6px; background:#0008; }
+  .gaz i { position:absolute; left:0; right:0; bottom:0; background:var(--orange); border-radius:3px; }
+  .manches { display:flex; gap:10px; justify-content:flex-end; margin-top:8px; }
+  .manche { width:62px; height:62px; border:1px solid #fff6; border-radius:8px; position:relative; background:#0006; }
+  .manche b { position:absolute; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:var(--orange); }
+
+  /* ---- panneau ---- */
+  .bouton { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); pointer-events:auto; }
+  button, select, textarea, input { font-family:inherit; }
+  button { background:var(--surface2); color:var(--blanc); border:1px solid var(--ligne); border-radius:8px; padding:.45em .8em; cursor:pointer; font-weight:600; }
+  button:hover { border-color:var(--orange); }
+  button.plein { background:var(--orange); border-color:var(--orange); color:#000; }
+  #panneau { position:fixed; top:0; right:0; bottom:0; width:min(380px, 100vw); background:var(--surface); border-left:1px solid var(--ligne); padding:18px 18px 40px; overflow:auto; transform:translateX(100%); transition:transform .2s; z-index:5; }
+  #panneau.ouvert { transform:none; }
+  #panneau h2 { font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--gris); margin:22px 0 10px; }
+  #panneau h1 { font-size:20px; margin:0; } #panneau h1 span { color:var(--orange); }
+  .carte { background:var(--surface2); border:1px solid var(--ligne); border-radius:var(--r); padding:12px; }
+  .ligne { display:grid; grid-template-columns:96px 1fr 58px; align-items:center; gap:8px; margin:6px 0; font-size:13px; }
+  .ligne output { text-align:right; font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--orange); }
+  select { background:var(--noir); color:var(--blanc); border:1px solid var(--ligne); border-radius:6px; padding:4px; width:100%; }
+  textarea { width:100%; height:70px; background:var(--noir); color:var(--blanc); border:1px solid var(--ligne); border-radius:8px; padding:8px; font-size:12px; }
+  .barre { height:8px; background:var(--noir); border-radius:4px; overflow:hidden; border:1px solid var(--ligne); }
+  .barre i { display:block; height:100%; width:50%; background:var(--blanc); }
+  .map { display:grid; grid-template-columns:80px 1fr 1fr 44px; gap:6px; align-items:center; font-size:12px; margin:5px 0; }
+  .petit { font-size:12px; color:var(--gris); line-height:1.5; }
+  canvas#courbe { width:100%; height:170px; display:block; background:var(--noir); border-radius:8px; }
+  .legende { display:flex; gap:14px; font-size:12px; margin-top:6px; } .legende b { display:inline-block; width:10px; height:3px; vertical-align:middle; margin-right:4px; }
+
+  /* ---- aide ---- */
+  #aide { position:fixed; inset:0; background:#000d; display:flex; align-items:center; justify-content:center; z-index:9; padding:16px; }
+  #aide .boite { background:var(--surface); border:1px solid var(--ligne); border-radius:16px; padding:26px; max-width:620px; width:100%; }
+  #aide h1 { margin:0 0 4px; font-size:30px; } #aide h1 span { color:var(--orange); }
+  .touches { display:grid; grid-template-columns:auto 1fr; gap:8px 14px; margin:18px 0; font-size:15px; }
+  /* ---- mondes + calibration ---- */
+  .mondes { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+  #aide .mondes { grid-template-columns:repeat(4, 1fr); margin:16px 0 6px; }
+  button.monde { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; padding:10px; background:var(--surface2); }
+  button.monde .emoji { font-size:24px; } button.monde b { font-size:14px; } button.monde small { font-size:11px; color:var(--gris); font-weight:400; }
+  button.monde.actif { border-color:var(--orange); box-shadow:inset 0 0 0 1px var(--orange); }
+  button.monde.charge { opacity:.6; }
+  #calib { margin-top:10px; border:1px solid var(--orange); border-radius:var(--r); padding:12px; background:var(--noir); }
+  #calibTxt { font-size:15px; line-height:1.45; margin:8px 0 10px; }
+  .points { display:flex; gap:5px; } .points i { flex:1; height:4px; border-radius:2px; background:var(--ligne); }
+  .points i.fait { background:var(--blanc); } .points i.ici { background:var(--orange); }
+  #calib .barre i { width:0; background:var(--orange); transition:width .1s; }
+  @media (max-width:640px) { #aide .mondes { grid-template-columns:repeat(2, 1fr); } }
+  /* ---- OSD du drone (grille Betaflight, ex. 53 x 20 sur la O3) ---- */
+  [hidden] { display:none !important; }
+  #osdDrone { position:fixed; display:none; pointer-events:none; font-family:Consolas, 'Cascadia Mono', ui-monospace, monospace; font-weight:700; color:#fff; text-shadow:0 0 3px #000, 0 0 1px #000; line-height:1; white-space:pre; }
+  #osdDrone span { position:absolute; } #osdDrone span.fixe { opacity:.55; } #osdDrone span.inconnu { opacity:.35; }
+  body.osd-drone #osdDrone { display:block; }
+  body.osd-drone .osd .coin, body.osd-drone .viseur { display:none; }
+  .diff { display:grid; grid-template-columns:1fr auto auto; gap:10px; font-size:13px; padding:4px 0; border-bottom:1px solid var(--ligne); font-variant-numeric:tabular-nums; }
+  .diff s { color:var(--gris); } .diff b { color:var(--orange); }
+  .ico { width:14px; height:14px; vertical-align:-2px; margin-right:6px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  kbd { background:var(--surface2); border:1px solid var(--ligne); border-bottom-width:3px; border-radius:6px; padding:2px 8px; font-family:inherit; font-weight:600; white-space:nowrap; }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="osdDrone"></div>
+
+<div class="osd">
+  <div class="coin tl">
+    <span id="etat" class="etat">DÉSARMÉ</span> <span id="mode" class="etat">ACRO</span><br>
+    <span class="gros" id="chrono">0:00.0</span>
+  </div>
+  <div class="coin tc"><span class="gros" id="porte">Porte 1/8</span><br><span id="tour" class="gris">tour —</span></div>
+  <div class="coin tr"><span class="gros" id="vitesse">0</span> km/h<br><span id="alt">0.0</span> m ⬆<br><span id="manette" class="gris">clavier</span></div>
+  <div class="coin bl">GAZ <span id="gazTxt">0</span>%<div class="gaz"><i id="gazBar"></i></div></div>
+  <div class="coin br"><div class="manches"><div class="manche"><b id="mg"></b></div><div class="manche"><b id="md"></b></div></div></div>
+  <div class="viseur"></div>
+  <div class="message" id="message"></div>
+</div>
+<button class="bouton" id="ouvrir" title="Tab">⚙️ Réglages</button>
+
+<aside id="panneau">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>ISSURU <span>FPV</span></h1><button id="fermer">✕</button></div>
+
+  <h2><svg class="ico" viewBox="0 0 16 16"><path d="M2 9h12M4 9V6.5h8V9M5.5 6.5V5h5v1.5M3 9l-1 2M13 9l1 2"/></svg>Mon drone</h2>
+  <div class="carte">
+    <select id="droneChoix"><option value="">Aucun (réglages libres)</option></select>
+    <p class="petit" id="droneInfo"></p>
+    <label class="petit" style="display:flex;gap:8px;align-items:center;color:var(--blanc)"><input type="checkbox" id="osdDroneOn" style="accent-color:var(--orange)"> Afficher l’OSD du drone</label>
+    <p class="petit">Pâle = valeur fixe (radio, GPS : pas simulés).</p>
+  </div>
+
+  <h2><svg class="ico" viewBox="0 0 16 16"><path d="M3 4h7M3 8h4M3 12h7M11 3l2 2-2 2M9 11l2 2-2 2" transform="translate(0 -1)"/></svg>Essai : avant / après</h2>
+  <div class="carte">
+    <p class="petit">Change un réglage (rates, gaz, caméra), vole, compare. <b>Rien n’est envoyé au drone.</b> Pointillés sur la courbe = le drone.</p>
+    <div id="essaiListe"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button id="essaiRevenir">Revenir au drone</button><button id="essaiCli" class="plein">Proposer en CLI</button></div>
+    <textarea id="essaiTexte" readonly hidden style="height:180px;margin-top:8px;font-family:Consolas, ui-monospace, monospace"></textarea>
+    <div id="essaiActions" hidden style="display:flex;gap:8px;margin-top:8px"><button id="essaiTelecharger">Télécharger .txt</button><button id="essaiCopier">Copier</button></div>
+    <p class="petit">À coller dans l’onglet CLI de Betaflight. Le <b>save</b>, c’est toi qui le tapes.</p>
+  </div>
+
+  <h2>🌍 Monde <span style="text-transform:none;letter-spacing:0">· touche M</span></h2>
+  <div class="mondes" id="mondes"></div>
+
+  <h2>🌀 Rates (Betaflight Actual)</h2>
+  <div class="carte">
+    <canvas id="courbe" width="680" height="340"></canvas>
+    <div class="legende"><span><b style="background:var(--orange)"></b>roulis / tangage</span><span><b style="background:#fff"></b>lacet</span></div>
+    <div class="ligne"><span>Centre R/T</span><input type="range" id="rc" min="10" max="200" step="10"><output id="rcV"></output></div>
+    <div class="ligne"><span>Max R/T</span><input type="range" id="sr" min="200" max="1800" step="10"><output id="srV"></output></div>
+    <div class="ligne"><span>Expo R/T</span><input type="range" id="ex" min="0" max="1" step="0.01"><output id="exV"></output></div>
+    <div class="ligne"><span>Centre lacet</span><input type="range" id="rcy" min="10" max="200" step="10"><output id="rcyV"></output></div>
+    <div class="ligne"><span>Max lacet</span><input type="range" id="sry" min="200" max="1800" step="10"><output id="sryV"></output></div>
+    <div class="ligne"><span>Expo lacet</span><input type="range" id="exy" min="0" max="1" step="0.01"><output id="exyV"></output></div>
+    <p class="petit">Coller le <b>diff all</b> du drone pour voler avec ses vraies rates :</p>
+    <textarea id="diff" placeholder="set rates_type = ACTUAL&#10;set roll_rc_rate = 7 …"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px"><button id="chargerDiff" class="plein">Charger ces rates</button><button id="ratesDefaut">Défaut 70/670</button></div>
+    <p class="petit" id="diffInfo"></p>
+  </div>
+
+  <h2>🎥 Caméra</h2>
+  <div class="carte">
+    <div class="ligne"><span>Inclinaison</span><input type="range" id="tilt" min="0" max="60" step="1"><output id="tiltV"></output></div>
+    <div class="ligne"><span>Champ (FOV)</span><input type="range" id="fov" min="60" max="130" step="1"><output id="fovV"></output></div>
+  </div>
+
+  <h2>⚙️ Drone</h2>
+  <div class="carte">
+    <div class="ligne"><span>Puissance</span><input type="range" id="twr" min="3" max="12" step="0.5"><output id="twrV"></output></div>
+    <p class="petit">Poussée / poids. 5–6 = drone sage · 8–10 = 5 pouces freestyle.</p>
+    <div class="ligne"><span>Gaz milieu</span><input type="range" id="gmid" min="10" max="90" step="1"><output id="gmidV"></output></div>
+    <div class="ligne"><span>Gaz expo</span><input type="range" id="gexpo" min="0" max="100" step="1"><output id="gexpoV"></output></div>
+    <div class="ligne"><span>Limite ANGLE</span><input type="range" id="alim" min="10" max="85" step="1"><output id="alimV"></output></div>
+    <p class="petit">thr_mid / thr_expo (courbe des gaz) et angle_limit (mode ANGLE, touche H).</p>
+    <div class="ligne"><span>Vent</span><input type="range" id="vent" min="0" max="12" step="0.5"><output id="ventV"></output></div>
+    <p class="petit">Vent moyen + rafales. 0 = air calme · 3 = brise · 8+ = journée difficile.</p>
+  </div>
+
+  <h2>🎮 Manette / radio</h2>
+  <div class="carte">
+    <p class="petit" id="padNom">Aucune radio. Branche-la en USB, puis <b>bouge un manche</b>.</p>
+    <button class="plein" id="calibLancer" style="width:100%;margin:4px 0 8px">🎯 Calibrer ma radio</button>
+    <div id="calib" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b id="calibEtape" class="orange">Étape 1 / 7</b><button id="calibAnnuler">Annuler</button></div>
+      <div class="points" id="calibPoints" style="margin-top:8px"></div>
+      <div id="calibTxt"></div>
+      <div class="barre"><i id="calibBar"></i></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="plein" id="calibOk">C'est fait ✓</button><button id="calibPasser">Passer</button></div>
+    </div>
+    <p class="petit">📡 <b>DJI FPV RC 3</b> : allume-la, câble USB-C <b>données</b> → PC.<br>📡 <b>EdgeTX / BetaFPV</b> : au branchement, choisis « USB Joystick (HID) ».</p>
+    <div id="padMap"></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button id="padRadio">Préréglage radio</button><button id="padXbox">Préréglage Xbox</button></div>
+    <p class="petit">Bouge chaque manche : la barre qui bouge te dit quel axe choisir.</p>
+    <div id="padAxes"></div>
+  </div>
+</aside>
+
+<div id="aide">
+  <div class="boite">
+    <h1>ISSURU <span>FPV</span></h1>
+    <div class="petit">Simulateur acro · rates Betaflight · v0.1</div>
+    <div class="mondes" id="mondesAide"></div>
+    <div class="touches">
+      <span><kbd>Z</kbd>/<kbd>W</kbd> <kbd>S</kbd></span><span>gaz + / − (reste en place)</span>
+      <span><kbd>Q</kbd>/<kbd>A</kbd> <kbd>D</kbd></span><span>lacet (tourner sur place)</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd></span><span>tangage (piquer / cabrer)</span>
+      <span><kbd>←</kbd> <kbd>→</kbd></span><span>roulis (pencher)</span>
+      <span><kbd>Espace</kbd></span><span>armer / désarmer — <b class="orange">gaz en bas obligatoire</b></span>
+      <span><kbd>R</kbd></span><span>repartir du départ</span>
+      <span><kbd>H</kbd></span><span>assistance ANGLE (auto-niveau) ↔ ACRO</span>
+      <span><kbd>V</kbd></span><span>vue FPV ↔ vue de derrière</span>
+      <span><kbd>M</kbd></span><span>changer de monde</span>
+      <span><kbd>Tab</kbd></span><span>réglages (rates, caméra, radio)</span>
+    </div>
+    <p class="petit">🎮 Radio : branche-la en USB, bouge un manche, puis <b class="orange">🎯 Calibrer</b> dans ⚙️.<br>🏁 Circuit : passer les portes <b class="orange">orange</b> dans l'ordre · ailleurs : vol libre.</p>
+    <button class="plein" id="go" style="font-size:16px;padding:10px 22px">Voler ▶</button>
+  </div>
+</div>
+
+<script type="module" src="./sim.js"></script>
+</body>
+</html>

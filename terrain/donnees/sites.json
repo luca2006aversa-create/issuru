@@ -1,0 +1,9 @@
+{
+ "sites": [
+  {
+   "id": "s5",
+   "titre": "Site S5",
+   "manifeste": "donnees/s5/manifeste.json"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Missions · Station Issuru</title>
+  <link rel="stylesheet" href="../vendor/charte/charte.css">
+  <link rel="stylesheet" href="missions.css">
+</head>
+<body class="a-page">
+  <header class="tete">
+    <a class="marque" href="../"><i data-i="drone"></i><span>Station Issuru</span></a>
+    <h1><i data-i="carte"></i> Missions</h1>
+    <span class="a-pastille orange">prototype</span>
+  </header>
+
+  <main class="plan-grille">
+    <!-- Le plan : en mètres, origine = décollage -->
+    <section class="a-carte plan">
+      <div class="outils">
+        <div class="a-bascule" id="mode">
+          <button data-mode="dessiner" class="on"><i data-i="pinceau"></i> Dessiner</button>
+          <button data-mode="bouger"><i data-i="agrandir"></i> Bouger</button>
+        </div>
+        <button class="a-bouton fantome" id="b-fermer"><i data-i="ok"></i> Fermer la zone</button>
+        <button class="a-bouton fantome" id="b-effacer"><i data-i="fermer"></i> Effacer</button>
+        <button class="a-bouton fantome" id="b-exemple"><i data-i="equerre"></i> Exemple</button>
+        <button class="a-bouton fantome" id="b-centrer"><i data-i="retrecir"></i> Recentrer</button>
+      </div>
+      <canvas id="toile" aria-label="Plan de la zone en mètres"></canvas>
+      <p class="aide a-discret" id="aide">Clique pour poser les coins de la zone. Clique sur le premier coin pour fermer.</p>
+    </section>
+
+    <!-- Réglages -->
+    <section class="a-carte reglages a-pile">
+      <h2><i data-i="reglages"></i> Réglages</h2>
+      <label class="curseur">Hauteur <b id="v-hauteur"></b><input type="range" id="hauteur" min="10" max="130" step="5"></label>
+      <label class="curseur">Recouvrement avant <b id="v-avant"></b><input type="range" id="avant" min="50" max="90" step="5"></label>
+      <label class="curseur">Recouvrement côté <b id="v-cote"></b><input type="range" id="cote" min="50" max="90" step="5"></label>
+      <label class="curseur">Sens des lignes <b id="v-angle"></b><input type="range" id="angle" min="-5" max="175" step="5"></label>
+      <label class="curseur">Vitesse <b id="v-vitesse"></b><input type="range" id="vitesse" min="1" max="12" step="0.5"></label>
+      <label class="curseur">Autonomie batterie <b id="v-autonomie"></b><input type="range" id="autonomie" min="2" max="30" step="0.5"></label>
+      <label class="curseur">Réserve <b id="v-reserve"></b><input type="range" id="reserve" min="10" max="50" step="5"></label>
+      <label class="choix">Caméra <select class="a-champ" id="camera"></select></label>
+      <label class="choix">Firmware <select class="a-champ" id="firmware"></select></label>
+      <label class="a-rangee"><input type="checkbox" class="a-interrupteur" id="croisee"> Grille croisée (3D)</label>
+    </section>
+
+    <!-- Les chiffres -->
+    <section class="chiffres">
+      <div class="a-carte"><div class="a-etiquette"><i data-i="equerre"></i> Surface</div><div class="a-chiffre" id="c-surface">–</div></div>
+      <div class="a-carte"><div class="a-etiquette"><i data-i="chercher"></i> Précision au sol</div><div class="a-chiffre" id="c-gsd">–</div></div>
+      <div class="a-carte"><div class="a-etiquette"><i data-i="horloge"></i> Durée</div><div class="a-chiffre" id="c-duree">–</div></div>
+      <div class="a-carte"><div class="a-etiquette"><i data-i="image"></i> Images</div><div class="a-chiffre" id="c-photos">–</div><div class="a-discret" id="c-intervalle"></div></div>
+      <div class="a-carte jauge-carte">
+        <div class="a-etiquette"><i data-i="jetons"></i> Batterie</div>
+        <div class="a-anneau" id="c-batterie" style="--v:0"><b>–<small>1 batterie</small></b></div>
+      </div>
+      <div class="a-carte a-pile">
+        <div class="a-etiquette"><i data-i="lien"></i> Points / max firmware</div>
+        <div class="a-rangee"><div class="a-jauge epaisse" id="j-points" style="--v:0;flex:1"><i></i></div><b id="c-points">–</b></div>
+        <div class="a-etiquette"><i data-i="drone"></i> Distance max du pilote</div>
+        <div class="a-rangee"><div class="a-jauge epaisse" id="j-distance" style="--v:0;flex:1"><i></i></div><b id="c-distance">–</b></div>
+        <div class="a-etiquette"><i data-i="menu"></i> Lignes · distance</div>
+        <div><b id="c-lignes">–</b></div>
+      </div>
+    </section>
+
+    <!-- Alertes + exports -->
+    <section class="a-carte a-pile sortie">
+      <div id="alertes" class="a-pile"></div>
+      <div class="a-rangee exports">
+        <button class="a-bouton principal" id="b-json"><i data-i="fichier"></i> Mission (mètres)</button>
+        <button class="a-bouton" id="b-drone"><i data-i="envoyer"></i> Fichier pour le drone</button>
+        <label class="a-bouton fantome"><i data-i="dossier"></i> Ouvrir<input type="file" id="f-ouvrir" accept=".json" hidden></label>
+        <button class="a-bouton fantome" id="b-asru" disabled title="Bientôt : prendre l’emprise d’un site Ašru"><i data-i="globe"></i> Depuis Ašru</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Origine : demandée seulement au moment de l'export, jamais affichée ni gardée -->
+  <dialog id="d-origine" class="a-carte">
+    <form method="dialog" class="a-pile">
+      <h2><i data-i="cadenas"></i> Point de décollage</h2>
+      <p class="a-discret">Seulement pour fabriquer le fichier du drone. Rien n’est affiché ni gardé ; les cases se vident après.</p>
+      <label class="choix">Latitude <input class="a-champ cache" id="o-lat" inputmode="decimal" autocomplete="off"></label>
+      <label class="choix">Longitude <input class="a-champ cache" id="o-lon" inputmode="decimal" autocomplete="off"></label>
+      <label class="choix" id="l-alt">Altitude du sol au décollage (m, Betaflight) <input class="a-champ" id="o-alt" inputmode="decimal" autocomplete="off"></label>
+      <div class="a-bandeau">Le fichier contient des positions : le ranger hors de D:\Issuru, le supprimer après le vol.</div>
+      <div class="a-rangee">
+        <button class="a-bouton principal" value="ok"><i data-i="envoyer"></i> Fabriquer</button>
+        <button class="a-bouton fantome" value="annuler">Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="pied a-discret">Repère local en mètres · aucune latitude/longitude affichée ni enregistrée · prototype : rien n’est envoyé au drone</footer>
+  <script src="../vendor/charte/icones.js"></script>
+  <script type="module" src="missions.js"></script>
+</body>
+</html>

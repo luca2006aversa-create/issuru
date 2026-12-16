@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "date": "2026-12-01T12:35:07.177Z",
+  "transport": "simulation",
+  "carte": {
+    "api": "1.46",
+    "firmware": "BTFL",
+    "version": "4.5.1",
+    "cible": "STM32F405",
+    "nomCarte": "SIMULATEUR",
+    "fabricant": "SIMU",
+    "idCarte": "S405",
+    "frequenceGyro": 8000,
+    "problemes": {
+      "accNonCalibre": true,
+      "moteursSansProtocole": false,
+      "masque": 1
+    },
+    "build": {
+      "date": "Jul 21 2024",
+      "heure": "12:33:43",
+      "git": "77d01ba"
+    },
+    "nom": "SIMU",
+    "empreinte": "cf86162d"
+  },
+  "statut": {
+    "cycleUs": 125,
+    "erreursI2c": 0,
+    "capteurs": {
+      "acc": true,
+      "baro": false,
+      "mag": false,
+      "gps": false,
+      "sonar": false,
+      "gyro": true,
+      "fluxOptique": false,
+      "pitot": false
+    },
+    "modesActifs": [],
+    "profilPid": 0,
+    "chargeCpu": 12,
+    "nbProfilsPid": 4,
+    "profilRates": 0,
+    "drapeaux": {
+      "nombre": 26,
+      "masque": 9437444,
+      "noms": [
+        "RXLOSS",
+        "ANGLE",
+        "DSHOT_TELEM",
+        "NO_ACC_CAL"
+      ]
+    },
+    "redemarrageRequis": false,
+    "tempCpu": 41,
+    "modesNoms": []
+  },
+  "mesures": {
+    "echantillons": 22,
+    "batterie": {
+      "cellules": 0,
+      "capacite": 1500,
+      "mah": 0,
+      "courant": 0,
+      "tension": 0.12,
+      "etat": "absente",
+      "etatCode": 3
+    },
+    "analogique": {
+      "tension": 0.12,
+      "mah": 0,
+      "rssi": 0,
+      "courant": 0
+    },
+    "dureeMs": 2615,
+    "horizon": {
+      "roulis": 40.01,
+      "tangage": 0.31
+    },
+    "acc": {
+      "moyenne": [
+        0,
+        0.64,
+        0.77
+      ],
+      "norme": 1,
+      "echelle": 2048
+    },
+    "gyro": {
+      "moyenne": [
+        48.27,
+        -26.83,
+        18.39
+      ],
+      "ecartType": [
+        12.13,
+        13.08,
+        14.06
+      ],
+      "lsbParDps": 16.4
+    },
+    "manette": {
+      "canaux": [
+        1500,
+        1500,
+        1500,
+        885,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ]
+    }
+  },
+  "cli": {
+    "ok": true,
+    "version": {
+      "firmware": "Betaflight",
+      "cible": "STM32F405",
+      "idCarte": "S405",
+      "version": "4.5.1",
+      "date": "Jul 21 2024",
+      "heure": "12:33:43",
+      "git": "77d01ba",
+      "api": "1.46",
+      "nomCarte": "SIMULATEUR",
+      "fabricant": "SIMU"
+    },
+    "status": {
+      "mcu": "F405",
+      "capteurs": {
+        "gyro": "ICM42688P",
+        "acc": "ICM42688P",
+        "baro": "aucun",
+        "mag": null
+      },
+      "osd": "MSP (53 x 20)",
+      "cpu": 12,
+      "cycleUs": 125,
+      "gyroHz": 8000,
+      "rxHz": 0,
+      "tension": 0.12,
+      "cellules": 0,
+      "etatBatterie": "NOT PRESENT",
+      "gps": null,
+      "satellites": null,
+      "drapeaux": [
+        "RXLOSS",
+        "ANGLE",
+        "CLI",
+        "DSHOT_TELEM",
+        "NO_ACC_CAL"
+      ],
+      "config": "CONFIGURED",
+      "erreursI2c": 0,
+      "tempCpu": 41
+    },
+    "diff": "# version\n# Betaflight / STM32F405 (S405) 4.5.1 Jul 21 2024 / 12:33:43 (77d01ba) MSP API: 1.46\n# config rev: 3e1a9c4\n\n# start the command batch\nbatch start\n\n# reset configuration to default settings\ndefaults nosave\n\nboard_name SIMULATEUR\nmanufacturer_id SIMU\n# (ligne masquée par la station : identifiant de la carte)\n\n# name: SIMU\n\n# feature\nfeature RX_SERIAL\nfeature TELEMETRY\nfeature OSD\n\n# serial\nserial 20 1 115200 57600 0 115200\nserial 0 64 115200 57600 0 115200\nserial 1 1 115200 57600 0 115200\n\n# aux\naux 0 0 0 1700 2100 0 0\naux 1 1 1 1300 1700 0 0\naux 2 13 2 1700 2100 0 0\naux 3 35 3 1700 2100 0 0\n\n# master\nset serialrx_provider = CRSF\nset motor_pwm_protocol = DSHOT600\nset dshot_bidir = ON\nset osd_displayport_device = MSP\nset displayport_msp_serial = 1\nset vcd_video_system = HD\nset osd_gps_lat_pos = 2453\nset osd_gps_lon_pos = 2485\nset craft_name = SIMU\n\nprofile 0\n\nrateprofile 0\n\n# rateprofile 0\nset roll_srate = 67\nset pitch_srate = 67\nset yaw_srate = 60\n\n# save configuration\nsave\n",
+    "diffComplet": true,
+    "textes": {
+      "version": "# Betaflight / STM32F405 (S405) 4.5.1 Jul 21 2024 / 12:33:43 (77d01ba) MSP API: 1.46\n# config rev: 3e1a9c4\n# board: manufacturer_id: SIMU, board_name: SIMULATEUR\n",
+      "status": "MCU F405 Clock=168MHz, Vref=3.30V, Core temp=41degC\nStack size: 2048, Stack address: 0x10010000\nConfiguration: CONFIGURED, size: 3412, max available: 16384\nDevices detected: SPI:1, I2C:0\nGyros detected: gyro 1 locked dma\nGYRO=ICM42688P, ACC=ICM42688P, BARO=NONE\nOSD: MSP (53 x 20)\nSystem Uptime: 42 seconds\nCPU:12%, cycle time: 125, GYRO rate: 8000, RX rate: 0, System rate: 1000\nVoltage: 12 * 0.01V (0S battery - NOT PRESENT)\nI2C Errors: 0\nArming disable flags: RXLOSS ANGLE CLI DSHOT_TELEM NO_ACC_CAL\n"
+    },
+    "raison": null,
+    "sortieConfirmee": false,
+    "sortie": "redemarrage"
+  },
+  "liaison": {
+    "envoyees": 77,
+    "recues": 77,
+    "refusees": 0,
+    "sansReponse": 0,
+    "crcFaux": 0,
+    "parasites": 0
+  },
+  "remarques": [
+    "Fin du bilan : la carte a redémarré en sortant du CLI (normal en Betaflight 4.5 ; rien n'a été enregistré, les réglages sont inchangés)."
+  ],
+  "interrompu": false,
+  "erreurs": [],
+  "diagnostic": {
+    "verdict": "probleme",
+    "points": [
+      {
+        "sujet": "gyro",
+        "niveau": "probleme",
+        "titre": "Le gyroscope dérive fort",
+        "detail": "dérive 48.3 °/s · bruit 14.1 °/s (22 mesures)",
+        "conseil": "Drone bien posé ? Sinon capteur abîmé : ne pas voler."
+      },
+      {
+        "sujet": "carte",
+        "niveau": "attention",
+        "titre": "Accéléromètre pas calibré",
+        "detail": "",
+        "conseil": "Drone bien à plat → Betaflight, onglet Configuration → calibrer l'accéléromètre."
+      },
+      {
+        "sujet": "horizon",
+        "niveau": "attention",
+        "titre": "Le drone penche de 40°",
+        "detail": "roulis 40° · tangage 0.3°",
+        "conseil": "Pose-le à plat. S'il est à plat et que l'angle reste : recalibrer l'accéléromètre."
+      },
+      {
+        "sujet": "gyro",
+        "niveau": "attention",
+        "titre": "Le gyroscope tremble alors que le drone est posé",
+        "detail": "bruit 14.1 °/s (22 mesures)",
+        "conseil": "Pose le drone sur la table pendant le bilan. Si ça reste : vibrations ou capteur abîmé."
+      },
+      {
+        "sujet": "armement",
+        "niveau": "attention",
+        "titre": "Drone trop penché pour armer",
+        "detail": "",
+        "conseil": "Pose-le à plat."
+      },
+      {
+        "sujet": "batterie",
+        "niveau": "info",
+        "titre": "Pas de batterie : USB seul",
+        "detail": "Normal pour un bilan. L'O3, la radio et les moteurs sont éteints.",
+        "conseil": "Pour tester la manette et les moteurs : batterie branchée, HÉLICES ENLEVÉES."
+      },
+      {
+        "sujet": "manette",
+        "niveau": "info",
+        "titre": "Pas de signal radio",
+        "detail": "Normal en USB seul : l'O3 (qui reçoit la manette) n'est pas alimenté.",
+        "conseil": "Pour tester : batterie branchée (sans hélices), manette allumée."
+      },
+      {
+        "sujet": "gps",
+        "niveau": "info",
+        "titre": "Pas de GPS détecté",
+        "detail": "",
+        "conseil": "S'il y en a un : port GPS (onglet Ports) et fonction GPS (onglet Configuration)."
+      },
+      {
+        "sujet": "armement",
+        "niveau": "info",
+        "titre": "Pas de télémétrie des moteurs (DShot)",
+        "detail": "Normal en USB seul.",
+        "conseil": ""
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "info",
+        "titre": "small_angle = 25° : le drone refuse d'armer s'il penche plus de 25°.",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "station",
+        "niveau": "info",
+        "titre": "Fin du bilan : la carte a redémarré en sortant du CLI (normal en Betaflight 4.5 ; rien n'a été enregistré, les réglages sont inchangés).",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "carte",
+        "niveau": "ok",
+        "titre": "Betaflight 4.5.1 · SIMULATEUR",
+        "detail": "API MSP 1.46 · nom « SIMU »",
+        "conseil": ""
+      },
+      {
+        "sujet": "capteurs",
+        "niveau": "ok",
+        "titre": "Capteurs : gyro ICM42688P, accéléro",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "processeur",
+        "niveau": "ok",
+        "titre": "Processeur normal",
+        "detail": "charge 12 % · 41 °C · boucle 8 kHz",
+        "conseil": ""
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "ok",
+        "titre": "Réglages lus (diff all)",
+        "detail": "3 ports · 4 modes · rates max 670/670/600 °/s · moteurs DSHOT600",
+        "conseil": ""
+      }
+    ],
+    "resume": "1 problème(s) : ne pas voler avant de les régler."
+  },
+  "source": "simulation : crash",
+  "drone": {
+    "nom": "SIMU",
+    "dossier": "simu",
+    "nouveau": false
+  },
+  "fichiers": {
+    "bilan": "bilans/simu/2026-12-01_19-35.json",
+    "rapport": "bilans/simu/2026-12-01_19-35.md",
+    "diff": "betaflight/simu/2026-12-01_19-35_diff-all.txt",
+    "diffNouveau": true
+  }
+}

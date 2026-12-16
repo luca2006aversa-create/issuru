@@ -1,0 +1,58 @@
+{
+ "images": [
+  {
+   "titre": "etude-1",
+   "url": "donnees/essai/img/etude-1.jpg",
+   "type": "etude",
+   "etape": "1"
+  },
+  {
+   "titre": "etude-2",
+   "url": "donnees/essai/img/etude-2.jpg",
+   "type": "etude",
+   "etape": "2"
+  },
+  {
+   "titre": "prof-1",
+   "url": "donnees/essai/img/prof-1.jpg",
+   "type": "profondeur",
+   "etape": "3"
+  },
+  {
+   "titre": "capture-1",
+   "url": "donnees/essai/img/capture-1.jpg",
+   "type": "capture",
+   "etape": "4"
+  },
+  {
+   "titre": "Photo v1_0000.jpg",
+   "type": "photo",
+   "pose": "v1_0000.jpg"
+  },
+  {
+   "titre": "Photo v1_0012.jpg",
+   "type": "photo",
+   "pose": "v1_0012.jpg"
+  },
+  {
+   "titre": "Photo v2_0000.jpg",
+   "type": "photo",
+   "pose": "v2_0000.jpg"
+  },
+  {
+   "titre": "Photo v2_0012.jpg",
+   "type": "photo",
+   "pose": "v2_0012.jpg"
+  },
+  {
+   "titre": "Photo v3_0000.jpg",
+   "type": "photo",
+   "pose": "v3_0000.jpg"
+  },
+  {
+   "titre": "Photo v3_0012.jpg",
+   "type": "photo",
+   "pose": "v3_0012.jpg"
+  }
+ ]
+}

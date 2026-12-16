@@ -1,0 +1,114 @@
+# version
+# Betaflight / STM32F7X2 (S7X2) 4.5.3 Oct 26 2026 / 09:28:24 (norevision) MSP API: 1.46
+# config rev: 92c695a
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name FLYWOOF722PROV2
+manufacturer_id FLWO
+# (ligne masquée par la station : identifiant de la carte)
+# (ligne masquée par la station : identifiant de la carte)
+
+# feature
+feature GPS
+feature RANGEFINDER
+feature TELEMETRY
+feature LED_STRIP
+feature OSD
+
+# serial
+serial 1 2 115200 57600 0 115200
+serial 2 131073 115200 57600 0 115200
+serial 4 64 115200 57600 0 115200
+
+# aux
+aux 0 0 0 1700 2100 0 0
+aux 1 1 2 1700 2100 0 0
+aux 2 2 2 1300 1700 0 0
+aux 3 46 3 1700 2100 0 0
+aux 4 13 7 1700 2100 0 0
+aux 5 35 4 1700 2100 0 0
+
+# rxfail
+rxfail 6 s 1900
+
+# master
+set gyro_lpf1_static_hz = 0
+set dyn_notch_count = 1
+set dyn_notch_q = 400
+set gyro_lpf1_dyn_min_hz = 0
+set acc_calibration = -12,-95,22,1
+set baro_hardware = NONE
+set rc_smoothing_auto_factor = 140
+set rc_smoothing_setpoint_cutoff = 25
+set rc_smoothing_feedforward_cutoff = 25
+set dshot_bidir = ON
+set failsafe_delay = 10
+set failsafe_procedure = GPS-RESCUE
+set gps_sbas_mode = AUTO
+set gps_ublox_use_galileo = ON
+set gps_set_home_point_once = ON
+set gps_rescue_throttle_hover = 1270
+set pid_process_denom = 2
+set osd_warn_bitmask = 303103
+set osd_rssi_dbm_alarm = -100
+set osd_cap_alarm = 400
+set osd_vbat_pos = 588
+set osd_link_quality_pos = 2082
+set osd_link_tx_power_pos = 2626
+set osd_rssi_dbm_pos = 2114
+set osd_tim_1_pos = 2498
+set osd_tim_2_pos = 2530
+set osd_throttle_pos = 2606
+set osd_crosshairs_pos = 2393
+set osd_current_pos = 589
+set osd_mah_drawn_pos = 601
+set osd_gps_speed_pos = 3372
+set osd_gps_sats_pos = 2095
+set osd_home_dir_pos = 2138
+set osd_home_dist_pos = 3108
+set osd_flight_dist_pos = 3117
+set osd_altitude_pos = 3436
+set osd_warnings_pos = 14773
+set osd_avg_cell_voltage_pos = 2616
+set i2c1_clockspeed_khz = 100
+
+profile 0
+
+# profile 0
+set feedforward_averaging = 2_POINT
+set feedforward_smooth_factor = 45
+set feedforward_jitter_factor = 10
+set dyn_idle_min_rpm = 25
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+# rateprofile 0
+set roll_srate = 80
+set pitch_srate = 80
+set yaw_srate = 75
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+# restore original rateprofile selection
+rateprofile 0
+
+# save configuration
+save

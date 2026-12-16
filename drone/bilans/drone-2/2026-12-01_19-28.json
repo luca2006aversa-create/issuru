@@ -1,0 +1,306 @@
+{
+  "format": 1,
+  "date": "2026-12-01T12:28:22.578Z",
+  "transport": "COM4",
+  "carte": {
+    "api": "1.46",
+    "firmware": "BTFL",
+    "version": "4.5.3",
+    "cible": "STM32F7X2",
+    "nomCarte": "FLYWOOF722PROV2",
+    "fabricant": "FLWO",
+    "idCarte": "S7X2",
+    "frequenceGyro": 8000,
+    "problemes": {
+      "accNonCalibre": false,
+      "moteursSansProtocole": false,
+      "masque": 0
+    },
+    "build": {
+      "date": "Oct 26 2026",
+      "heure": "09:28:24",
+      "git": "norevis"
+    },
+    "nom": null,
+    "empreinte": "3ae9a33c"
+  },
+  "statut": {
+    "cycleUs": 248,
+    "erreursI2c": 0,
+    "capteurs": {
+      "acc": true,
+      "baro": false,
+      "mag": false,
+      "gps": true,
+      "sonar": false,
+      "gyro": true,
+      "fluxOptique": false,
+      "pitot": false
+    },
+    "modesActifs": [
+      1
+    ],
+    "profilPid": 0,
+    "chargeCpu": 31,
+    "nbProfilsPid": 4,
+    "profilRates": 0,
+    "drapeaux": {
+      "nombre": 26,
+      "masque": 1048580,
+      "noms": [
+        "RXLOSS",
+        "DSHOT_TELEM"
+      ]
+    },
+    "redemarrageRequis": false,
+    "tempCpu": 48,
+    "modesNoms": [
+      "ANGLE"
+    ]
+  },
+  "mesures": {
+    "echantillons": 23,
+    "batterie": {
+      "cellules": 0,
+      "capacite": 0,
+      "mah": 0,
+      "courant": 0,
+      "tension": 0.02,
+      "etat": "absente",
+      "etatCode": 3
+    },
+    "analogique": {
+      "tension": 0.02,
+      "mah": 0,
+      "rssi": 0,
+      "courant": 0
+    },
+    "gps": {
+      "fix": true,
+      "satellites": 10,
+      "pdop": 2.32
+    },
+    "dureeMs": 2608,
+    "horizon": {
+      "roulis": 2.23,
+      "tangage": -0.3
+    },
+    "acc": {
+      "moyenne": [
+        0,
+        0.04,
+        1
+      ],
+      "norme": 1,
+      "echelle": 2048
+    },
+    "gyro": {
+      "moyenne": [
+        0,
+        -0.06,
+        0.01
+      ],
+      "ecartType": [
+        0.07,
+        0.07,
+        0.08
+      ],
+      "lsbParDps": 16.4
+    },
+    "manette": {
+      "canaux": [
+        1500,
+        1500,
+        1500,
+        885,
+        1675,
+        1500,
+        1900,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ]
+    }
+  },
+  "cli": {
+    "ok": true,
+    "version": {
+      "firmware": "Betaflight",
+      "cible": "STM32F7X2",
+      "idCarte": "S7X2",
+      "version": "4.5.3",
+      "date": "Oct 26 2026",
+      "heure": "09:28:24",
+      "git": "norevision",
+      "api": "1.46",
+      "nomCarte": "FLYWOOF722PROV2",
+      "fabricant": "FLWO"
+    },
+    "status": {
+      "mcu": "F722",
+      "capteurs": {
+        "gyro": "ICM42688P",
+        "acc": "ICM42688P",
+        "baro": null,
+        "mag": null
+      },
+      "osd": "MSP (53 x 20)",
+      "cpu": 30,
+      "cycleUs": 124,
+      "gyroHz": 8064,
+      "rxHz": 15,
+      "tension": 0.01,
+      "cellules": 0,
+      "etatBatterie": "NOT PRESENT",
+      "gps": "connected, UART2 57600 (set to 57600), configured, version =  M10",
+      "satellites": null,
+      "drapeaux": [
+        "RXLOSS",
+        "CLI",
+        "DSHOT_TELEM"
+      ],
+      "config": "CONFIGURED",
+      "erreursI2c": 0,
+      "tempCpu": 48
+    },
+    "diff": null,
+    "diffComplet": false,
+    "textes": {
+      "version": "# Betaflight / STM32F7X2 (S7X2) 4.5.3 Oct 26 2026 / 09:28:24 (norevision) MSP API: 1.46\n# config rev: 92c695a\n# board: manufacturer_id: FLWO, board_name: FLYWOOF722PROV2\n",
+      "status": "MCU F722 Clock=216MHz, Vref=3.27V, Core temp=48degC\nStack size: 2048, Stack address: 0x20010000\nConfiguration: CONFIGURED, size: 3781, max available: 16384\nDevices detected: SPI:1, I2C:0\nGyros detected: gyro 1 locked dma\nGYRO=ICM42688P, ACC=ICM42688P\nOSD: MSP (53 x 20)\nBUILD KEY: 74ebad6e55878139d7d91830c9ae0505 (4.5.3)\nSystem Uptime: 431 seconds, Current Time: 2026-12-01T12:28:35.577+00:00\nCPU:30%, cycle time: 124, GYRO rate: 8064, RX rate: 15, System rate: 10\nVoltage: 1 * 0.01V (0S battery - NOT PRESENT)\nI2C Errors: 0\nFLASH: JEDEC ID=0x00ef4018 16M\n# (ligne masquée par la station : position GPS)\nArming disable flags: RXLOSS CLI DSHOT_TELEM\n"
+    },
+    "raison": "diff all illisible.",
+    "sortieConfirmee": false,
+    "sortie": "redemarrage"
+  },
+  "liaison": {
+    "envoyees": 81,
+    "recues": 81,
+    "refusees": 0,
+    "sansReponse": 0,
+    "crcFaux": 0,
+    "parasites": 0
+  },
+  "remarques": [
+    "Fin du bilan : la carte a redémarré en sortant du CLI (normal en Betaflight 4.5 ; rien n'a été enregistré, les réglages sont inchangés)."
+  ],
+  "interrompu": false,
+  "erreurs": [
+    "CLI « diff all » : Pas de réponse du CLI (20000 ms)."
+  ],
+  "diagnostic": {
+    "verdict": "ok",
+    "points": [
+      {
+        "sujet": "batterie",
+        "niveau": "info",
+        "titre": "Pas de batterie : USB seul",
+        "detail": "Normal pour un bilan. L'O3, la radio et les moteurs sont éteints.",
+        "conseil": "Pour tester la manette et les moteurs : batterie branchée, HÉLICES ENLEVÉES."
+      },
+      {
+        "sujet": "manette",
+        "niveau": "info",
+        "titre": "Pas de signal radio",
+        "detail": "Normal en USB seul : l'O3 (qui reçoit la manette) n'est pas alimenté.",
+        "conseil": "Pour tester : batterie branchée (sans hélices), manette allumée."
+      },
+      {
+        "sujet": "armement",
+        "niveau": "info",
+        "titre": "Pas de télémétrie des moteurs (DShot)",
+        "detail": "Normal en USB seul.",
+        "conseil": ""
+      },
+      {
+        "sujet": "reglages",
+        "niveau": "info",
+        "titre": "Réglages pas lus",
+        "detail": "diff all illisible.",
+        "conseil": ""
+      },
+      {
+        "sujet": "station",
+        "niveau": "info",
+        "titre": "Fin du bilan : la carte a redémarré en sortant du CLI (normal en Betaflight 4.5 ; rien n'a été enregistré, les réglages sont inchangés).",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "station",
+        "niveau": "info",
+        "titre": "1 mesure(s) ratée(s)",
+        "detail": "CLI « diff all » : Pas de réponse du CLI (20000 ms).",
+        "conseil": ""
+      },
+      {
+        "sujet": "carte",
+        "niveau": "ok",
+        "titre": "Betaflight 4.5.3 · FLYWOOF722PROV2",
+        "detail": "API MSP 1.46",
+        "conseil": ""
+      },
+      {
+        "sujet": "capteurs",
+        "niveau": "ok",
+        "titre": "Capteurs : gyro ICM42688P, accéléro, GPS",
+        "detail": "",
+        "conseil": ""
+      },
+      {
+        "sujet": "horizon",
+        "niveau": "ok",
+        "titre": "Horizon à plat",
+        "detail": "roulis 2.2° · tangage -0.3°",
+        "conseil": ""
+      },
+      {
+        "sujet": "gyro",
+        "niveau": "ok",
+        "titre": "Gyroscope calme au repos",
+        "detail": "dérive 0.1 °/s · bruit 0.1 °/s (23 mesures)",
+        "conseil": ""
+      },
+      {
+        "sujet": "gps",
+        "niveau": "ok",
+        "titre": "GPS : 10 satellites",
+        "detail": "Position trouvée (non affichée).",
+        "conseil": ""
+      },
+      {
+        "sujet": "processeur",
+        "niveau": "ok",
+        "titre": "Processeur normal",
+        "detail": "charge 31 % · 48 °C · boucle 4 kHz",
+        "conseil": ""
+      },
+      {
+        "sujet": "armement",
+        "niveau": "ok",
+        "titre": "Rien de grave n'empêche d'armer",
+        "detail": "Les raisons restantes sont normales pendant un bilan USB.",
+        "conseil": ""
+      }
+    ],
+    "resume": "Tout va bien."
+  },
+  "source": "COM4 (STM32)",
+  "drone": {
+    "nom": "Drone 2",
+    "dossier": "drone-2",
+    "nouveau": false
+  },
+  "fichiers": {
+    "bilan": "bilans/drone-2/2026-12-01_19-28.json",
+    "rapport": "bilans/drone-2/2026-12-01_19-28.md",
+    "diff": null,
+    "diffNouveau": null
+  }
+}

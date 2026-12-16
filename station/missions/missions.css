@@ -1,0 +1,42 @@
+/* Station Issuru — planificateur de missions (charte sombre, une seule couleur : orange) */
+.tete { display: flex; align-items: center; gap: var(--e4); padding: var(--e4) var(--e5); }
+.tete h1 { font-size: var(--t-titre); margin: 0; display: flex; gap: var(--e2); align-items: center; }
+.marque { display: flex; gap: var(--e2); align-items: center; color: var(--gris); text-decoration: none; }
+.pied { padding: var(--e4) var(--e5); }
+
+.plan-grille {
+  display: grid; gap: var(--e4); padding: 0 var(--e5) var(--e5);
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "plan reglages" "chiffres reglages" "sortie sortie";
+}
+.plan { grid-area: plan; display: flex; flex-direction: column; gap: var(--e3); }
+.reglages { grid-area: reglages; }
+.chiffres { grid-area: chiffres; display: grid; gap: var(--e3); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.sortie { grid-area: sortie; }
+.reglages h2, dialog h2 { font-size: var(--t-corps); margin: 0; display: flex; gap: var(--e2); align-items: center; }
+
+.outils { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }
+#toile { width: 100%; height: 480px; background: var(--noir); border: 1px solid var(--ligne); border-radius: var(--r-petit); touch-action: none; cursor: crosshair; }
+#toile.bouger { cursor: grab; }
+.aide { margin: 0; }
+
+.curseur { display: grid; grid-template-columns: 1fr auto; gap: var(--e1) var(--e2); color: var(--gris); font-size: var(--t-petit); }
+.curseur b { color: var(--blanc); font-size: var(--t-corps); }
+.curseur input { grid-column: 1 / -1; width: 100%; accent-color: var(--orange); height: 28px; }
+.choix { display: grid; gap: var(--e1); color: var(--gris); font-size: var(--t-petit); }
+.choix .a-champ { width: 100%; }
+
+.jauge-carte { display: flex; flex-direction: column; align-items: center; gap: var(--e2); }
+.chiffres .a-chiffre { font-size: 32px; }
+.exports { flex-wrap: wrap; gap: var(--e2); }
+.exports label.a-bouton { cursor: pointer; }
+
+/* Saisie de l'origine : masquée comme un mot de passe (jamais lisible à l'écran) */
+.cache { -webkit-text-security: disc; text-security: disc; }
+dialog { max-width: 420px; color: var(--blanc); border: 1px solid var(--ligne); }
+dialog::backdrop { background: rgba(0, 0, 0, .7); }
+
+@media (max-width: 900px) {
+  .plan-grille { grid-template-columns: 1fr; grid-template-areas: "plan" "chiffres" "reglages" "sortie"; padding: 0 var(--e3) var(--e4); }
+  #toile { height: 60vh; }
+}
